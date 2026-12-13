@@ -1,0 +1,889 @@
+
+
+
+<!DOCTYPE html>
+<html lang="cs" data-theme="light" data-base-app-url="/">
+<head>
+    <!-- 45 -->
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+
+    <link href="/_content/Cendis.eTesty.Common.Design.Custom/images/favicons/favicon-32.ico" rel="icon" type="image/x-icon">
+    <link href="/_content/Cendis.eTesty.Common.Design.Custom/images/favicons/apple-touch-icon-180.png" rel="apple-touch-icon" sizes="180x180">
+    <meta name="description" content="Cvi&#x10D;n&#xE9; testy a informace pro &#x17E;adatele o &#x159;idi&#x10D;sk&#xE9; opr&#xE1;vn&#x11B;n&#xED;, profesn&#xED; zp&#x16F;sobilost &#x159;idi&#x10D;e a odbornou zp&#x16F;sobilost dopravc&#x16F;." />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="cs_CZ" />
+    <meta property="og:site_name" content="eTesty – Ministerstvo dopravy" />
+    <meta property="og:url" content="https://etesty.md.gov.cz/co/DLTest/SampleTest/B" />
+    <meta property="og:title" content="Zku&#x161;ebn&#xED; test" />
+    <meta property="og:description" content="Cvi&#x10D;n&#xE9; testy a informace pro &#x17E;adatele o &#x159;idi&#x10D;sk&#xE9; opr&#xE1;vn&#x11B;n&#xED;, profesn&#xED; zp&#x16F;sobilost &#x159;idi&#x10D;e a odbornou zp&#x16F;sobilost dopravc&#x16F;." />
+    <meta property="og:image" content="https://etesty.md.gov.cz/img/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="eTesty – Příprava na zkoušky řidičů a dopravců. Ministerstvo dopravy ČR." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="/_content/Cendis.eTesty.Common.Design.SystemGov/gov/styles/tokens.css" />
+    <title>Zku&#x161;ebn&#xED; test - eTesty</title>
+    <link rel="stylesheet" href="/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link href="/css/bundle.css?v=1xJN59W-1JXnoRWYgQHrW71Gq1EOZoaSWQnhq0VkRHM" rel="stylesheet" />
+    <link href="/lib/jquery-ui-custom/jquery-ui.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans" rel="stylesheet" type="text/css">
+    
+
+    <script src="/lib/jquery/dist/jquery.min.js"></script>
+    <script src="/lib/jquery-ui-custom/jquery-ui.min.js"></script>
+    <script src="/lib/jquery-ui-custom/datepicker-cs.js"></script>
+    <script src="/js/bundle.js?v=reMoyi4EcvvpfB6fwBMsJr9vHEh2nVU8fbNm9_Rpxpw"></script>
+    <script src="/js/infobar.js?v=27LxhJFEr2mZSO6KUsYpplev3gkw0kd7OSoNM-b3xB4"></script>
+
+    
+    
+    <script>
+
+        var sampleTest;
+
+
+        $(document).ready(function () {
+            //testData = JSON.parse('{"candidateTestCode":null,"modelTestName":null,"testTime":30,"testType":"B","basketScopes":[{"basketScopeId":9,"basketScopeName":"Znalost pravidel provozu na pozemních komunikacích","study":null,"questions":[{"id":1545,"questionCode":"RP0604332","questionTemplateId":1,"noteDisplayTypeCode":"XNA","questionFrameDisplayTypeCode":"XNA","answerTextDisplayTypeCode":"ALWAYS","questionTextDisplayTypeCode":"XNA","questionText":"Před železničním přejezdem, u kterého je umístěna dopravní značka \u0022Stůj, dej přednost v jízdě!\u0022, musí řidič zastavit vozidlo:\r\n","explanationNote":null,"maxNoOfDisplays":-1,"maxPostDisplayTime":-1,"basketScopeId":9,"basketScopeOrder":0,"pointsCount":2,"validFrom":null,"validTo":null,"answersOrder":"1,2,3","questionAnswers":[{"answerId":14599,"multilingualAnswerTexts":{"cs":"Na takovém místě, odkud má náležitý rozhled na trať."},"mediaContent":null,"sortOrder":1},{"answerId":14600,"multilingualAnswerTexts":{"cs":"Nejdále 5 m za touto dopravní značkou."},"mediaContent":null,"sortOrder":2},{"answerId":14601,"multilingualAnswerTexts":{"cs":"Nejméně 5 m před železničním přejezdem."},"mediaContent":null,"sortOrder":3}],"correctAnswerId":14599,"mediaContent":null},{"id":2192,"questionCode":"RP0605324","questionTemplateId":1,"noteDisplayTypeCode":"XNA","questionFrameDisplayTypeCode":"XNA","answerTextDisplayTypeCode":"ALWAYS","questionTextDisplayTypeCode":"XNA","questionText":"Provozovatel silničního motorového vozidla nesmí provozovat na pozemních komunikacích vozidlo, které:","explanationNote":null,"maxNoOfDisplays":-1,"maxPostDisplayTime":-1,"basketScopeId":9,"basketScopeOrder":0,"pointsCount":2,"validFrom":null,"validTo":null,"answersOrder":"1,2,3","questionAnswers":[{"answerId":22346,"multilingualAnswerTexts":{"cs":"Je technicky nezpůsobilé k provozu."},"mediaContent":null,"sortOrder":1},{"answerId":22347,"multilingualAnswerTexts":{"cs":"Není opatřeno dálniční známkou."},"mediaContent":null,"sortOrder":2},{"answerId":22348,"multilingualAnswerTexts":{"cs":"Má registrační značku jiného státu."},"mediaContent":null,"sortOrder":3}],"correctAnswerId":22346,"mediaContent":null},{"id":2280,"questionCode":"RP0605272","questionTemplateId":1,"noteDisplayTypeCode":"XNA","questionFrameDisplayTypeCode":"XNA","answerTextDisplayTypeCode":"ALWAYS","questionTextDisplayTypeCode":"XNA","questionText":"Nakládání či skládání nákladu na pozemní komunikaci:","explanationNote":null,"maxNoOfDisplays":-1,"maxPostDisplayTime":-1,"basketScopeId":9,"basketScopeOrder":0,"pointsCount":2,"validFrom":null,"validTo":null,"answersOrder":"1,2,3","questionAnswers":[{"answerId":22090,"multilingualAnswerTexts":{"cs":"Je dovoleno jen tehdy, nelze-li to provést mimo pozemní komunikaci."},"mediaContent":null,"sortOrder":1},{"answerId":22091,"multilingualAnswerTexts":{"cs":"Je zakázáno. Výjimku může udělit příslušný útvar Policie České republiky."},"mediaContent":null,"sortOrder":2},{"answerId":22092,"multilingualAnswerTexts":{"cs":"Je dovoleno, s výjimkou skládání sypkých substrátů (např. písku).\r\n"},"mediaContent":null,"sortOrder":3}],"correctAnswerId":22090,"mediaContent":null},{"id":2286,"questionCode":"RP0605278","questionTemplateId":1,"noteDisplayTypeCode":"XNA","questionFrameDisplayTypeCode":"XNA","answerTextDisplayTypeCode":"ALWAYS","questionTextDisplayTypeCode":"XNA","questionText":"Při přepravě nákladu nesmějí po straně z vozidla vyčnívat:\r\n","explanationNote":null,"maxNoOfDisplays":-1,"maxPostDisplayTime":-1,"basketScopeId":9,"basketScopeOrder":0,"pointsCount":2,"validFrom":null,"validTo":null,"answersOrder":"1,2,3","questionAnswers":[{"answerId":22108,"multilingualAnswerTexts":{"cs":"Předměty, které lze snadno přehlédnout, jako jsou například jednotlivé tyče nebo roury."},"mediaContent":null,"sortOrder":1},{"answerId":22109,"multilingualAnswerTexts":{"cs":"Žádné předměty."},"mediaContent":null,"sortOrder":2},{"answerId":22110,"multilingualAnswerTexts":{"cs":"Žádné předměty, které nejsou viditelně označeny červeným praporkem o rozměrech nejméně 30 x 30 cm."},"mediaContent":null,"sortOrder":3}],"correctAnswerId":22108,"mediaContent":null},{"id":2847,"questionCode":"RP0606133","questionTemplateId":1,"noteDisplayTypeCode":"XNA","questionFrameDisplayTypeCode":"XNA","answerTextDisplayTypeCode":"ALWAYS","questionTextDisplayTypeCode":"XNA","questionText":"Řidič smí jet jen takovou rychlostí:","explanationNote":null,"maxNoOfDisplays":-1,"maxPostDisplayTime":-1,"basketScopeId":9,"basketScopeOrder":0,"pointsCount":2,"validFrom":null,"validTo":null,"answersOrder":"1,2,3","questionAnswers":[{"answerId":27969,"multilingualAnswerTexts":{"cs":"Aby byl schopen zastavit vozidlo, když mu nedá jiný řidič přednost v jízdě."},"mediaContent":null,"sortOrder":1},{"answerId":27970,"multilingualAnswerTexts":{"cs":"Aby byl schopen zastavit vozidlo na vzdálenost 100 m."},"mediaContent":null,"sortOrder":2},{"answerId":27971,"multilingualAnswerTexts":{"cs":"Aby byl schopen zastavit vozidlo na vzdálenost, na kterou má rozhled."},"mediaContent":null,"sortOrder":3}],"correctAnswerId":27971,"mediaContent":null},{"id":2932,"questionCode":"RP0606182","questionTemplateId":1,"noteDisplayTypeCode":"XNA","questionFrameDisplayTypeCode":"XNA","answerTextDisplayTypeCode":"ALWAYS","questionTextDisplayTypeCode":"XNA","questionText":"Na dálnici a na silnici pro motorová vozidla je zastavení a stání dovoleno:","explanationNote":null,"maxNoOfDisplays":-1,"maxPostDisplayTime":-1,"basketScopeId":9,"basketScopeOrder":0,"pointsCount":2,"validFrom":null,"validTo":null,"answersOrder":"1,2,3","questionAnswers":[{"answerId":28590,"multilingualAnswerTexts":{"cs":"Jen na místech označených jako parkoviště."},"mediaContent":null,"sortOrder":1},{"answerId":28591,"multilingualAnswerTexts":{"cs":"Jen na krajnici nebo na středním dělícím pásu."},"mediaContent":null,"sortOrder":2},{"answerId":28592,"multilingualAnswerTexts":{"cs":"Kdekoliv, pokud tím nejsou ohroženi ani omezeni řidiči ostatních vozidel jedoucích po dálnici nebo silnici pro motorová vozidla. "},"mediaContent":null,"sortOrder":3}],"correctAnswerId":28590,"mediaContent":null},{"id":4327,"questionCode":"RP1401009","questionTemplateId":1,"noteDisplayTypeCode":"XNA","questionFrameDisplayTypeCode":"XNA","answerTextDisplayTypeCode":"ALWAYS","questionTextDisplayTypeCode":"XNA","questionText":"\u0022Chodec\u0022:","explanationNote":null,"maxNoOfDisplays":-1,"maxPostDisplayTime":-1,"basketScopeId":9,"basketScopeOrder":0,"pointsCount":2,"validFrom":null,"validTo":null,"answersOrder":"1,2,3","questionAnswers":[{"answerId":3424562,"multilingualAnswerTexts":{"cs":"Je i osoba, která vede psa."},"mediaContent":null,"sortOrder":1},{"answerId":3424563,"multilingualAnswerTexts":{"cs":"Není osoba, která se pohybuje pomocí ručního nebo motorového vozíku pro invalidy."},"mediaContent":null,"sortOrder":2},{"answerId":3424564,"multilingualAnswerTexts":{"cs":"Není osoba, která se pohybuje na kolečkových bruslích nebo obdobném sportovním vybavení."},"mediaContent":null,"sortOrder":3}],"correctAnswerId":3424562,"mediaContent":null},{"id":5383,"questionCode":"RP2110014","questionTemplateId":2,"noteDisplayTypeCode":"XNA","questionFrameDisplayTypeCode":"XNA","answerTextDisplayTypeCode":"ALWAYS","questionTextDisplayTypeCode":"XNA","questionText":"Technickou silniční kontrolou se mimo jiné rozumí kontrola technického stavu vozidla. Řidič motorového vozidla je povinen:","explanationNote":null,"maxNoOfDisplays":-1,"maxPostDisplayTime":-1,"basketScopeId":9,"basketScopeOrder":0,"pointsCount":2,"validFrom":null,"validTo":null,"answersOrder":"1,2,3","questionAnswers":[{"answerId":3429343,"multilingualAnswerTexts":{"cs":"Na výzvu policisty podrobit vozidlo technické silniční kontrole, pouze pokud uplynula doba 1 roku od řádné technické prohlídky vozidla."},"mediaContent":null,"sortOrder":1},{"answerId":3429344,"multilingualAnswerTexts":{"cs":"Na výzvu policisty podrobit vozidlo technické silniční kontrole."},"mediaContent":null,"sortOrder":2},{"answerId":3429345,"multilingualAnswerTexts":{"cs":"Na výzvu policisty podrobit vozidlo technické silniční kontrole v případě, kdy vozidlo vykazuje nebezpečnou závadu."},"mediaContent":null,"sortOrder":3}],"correctAnswerId":3429344,"mediaContent":{"mediaUrl":"/binary_content_storage//Q_W_5383.png","mediaDataHash":"96754849cb132c3aa988427d8f11642521bafcf37ff474250e21eb5d035fa034","mediaFormatCode":"image_png","isFullScreen":false,"printMediaName":"Q_P_5383.png"}},{"id":5596,"questionCode":"RP2306034","questionTemplateId":1,"noteDisplayTypeCode":"XNA","questionFrameDisplayTypeCode":"XNA","answerTextDisplayTypeCode":"ALWAYS","questionTextDisplayTypeCode":"XNA","questionText":"Smí osoba pohybující se pomocí ručního nebo motorového vozíku pro invalidy užít k jízdě chodník?","explanationNote":null,"maxNoOfDisplays":-1,"maxPostDisplayTime":-1,"basketScopeId":9,"basketScopeOrder":0,"pointsCount":2,"validFrom":null,"validTo":null,"answersOrder":"1,2,3","questionAnswers":[{"answerId":3429968,"multilingualAnswerTexts":{"cs":"Ano, jen neohrozí-li ostatní chodce."},"mediaContent":null,"sortOrder":1},{"answerId":3429969,"multilingualAnswerTexts":{"cs":"Ne."},"mediaContent":null,"sortOrder":2},{"answerId":3429970,"multilingualAnswerTexts":{"cs":"Ano. Pouze v obytné nebo pěší zóně."},"mediaContent":null,"sortOrder":3}],"correctAnswerId":3429968,"mediaContent":null},{"id":5598,"questionCode":"RP2306036","questionTemplateId":2,"noteDisplayTypeCode":"XNA","questionFrameDisplayTypeCode":"XNA","answerTextDisplayTypeCode":"ALWAYS","questionTextDisplayTypeCode":"XNA","questionText":"Smí řidič motorového vozidla z výhledu ve vyobrazené dopravní situaci předjet cyklistu?","explanationNote":null,"maxNoOfDisplays":-1,"maxPostDisplayTime":-1,"basketScopeId":9,"basketScopeOrder":0,"pointsCount":2,"validFrom":null,"validTo":null,"answersOrder":"1,2,3","questionAnswers":[{"answerId":3429974,"multilingualAnswerTexts":{"cs":"Ano, pokud má dostatečný výhled před vozidlo a pokud dodrží bezpečný boční odstup od cyklisty. Při předjíždění cyklisty řidič smí přejíždět podélnou čáru souvislou."},"mediaContent":null,"sortOrder":1},{"answerId":3429975,"multilingualAnswerTexts":{"cs":"Ne, při předjíždění cyklisty řidič nesmí přejíždět podélnou čáru souvislou. Nebylo by tak možné dodržet bezpečný boční odstup od cyklisty."},"mediaContent":null,"sortOrder":2},{"answerId":3429976,"multilingualAnswerTexts":{"cs":"Ano, ale pouze pokud nebude přejíždět ani nákladem přesahovat podélnou čáru souvislou a udrží bezpečný boční odstup 0,5 m od předjížděného cyklisty."},"mediaContent":null,"sortOrder":3}],"correctAnswerId":3429974,"mediaContent":{"mediaUrl":"/binary_content_storage//Q_W_5598.png","mediaDataHash":"e4c848a54aa3c192c580cc5f2c57a0c2706da480f20ea39f3bcd100220816b9e","mediaFormatCode":"image_png","isFullScreen":false,"printMediaName":"Q_P_5598.png"}}]},{"basketScopeId":10,"basketScopeName":"Znalost zásad bezpečné jízdy a ovládání vozidla","study":null,"questions":[{"id":2367,"questionCode":"RP0605394","questionTemplateId":1,"noteDisplayTypeCode":"XNA","questionFrameDisplayTypeCode":"XNA","answerTextDisplayTypeCode":"ALWAYS","questionTextDisplayTypeCode":"XNA","questionText":"Mezi prvky pasivní bezpečnosti patří:","explanationNote":null,"maxNoOfDisplays":-1,"maxPostDisplayTime":-1,"basketScopeId":10,"basketScopeOrder":0,"pointsCount":2,"validFrom":null,"validTo":null,"answersOrder":"1,2,3","questionAnswers":[{"answerId":23139,"multilingualAnswerTexts":{"cs":"Účinný brzdový systém."},"mediaContent":null,"sortOrder":1},{"answerId":23140,"multilingualAnswerTexts":{"cs":"Zádržné systémy."},"mediaContent":null,"sortOrder":2},{"answerId":23141,"multilingualAnswerTexts":{"cs":"Aerodynamická stabilita."},"mediaContent":null,"sortOrder":3}],"correctAnswerId":23140,"mediaContent":null},{"id":2438,"questionCode":"RP0606451","questionTemplateId":1,"noteDisplayTypeCode":"XNA","questionFrameDisplayTypeCode":"XNA","answerTextDisplayTypeCode":"ALWAYS","questionTextDisplayTypeCode":"XNA","questionText":"Co může vést ke smyku vozidla při průjezdu zatáčkami?","explanationNote":null,"maxNoOfDisplays":-1,"maxPostDisplayTime":-1,"basketScopeId":10,"basketScopeOrder":0,"pointsCount":2,"validFrom":null,"validTo":null,"answersOrder":"1,2,3","questionAnswers":[{"answerId":31203,"multilingualAnswerTexts":{"cs":"Jízda při středové dělicí čáře."},"mediaContent":null,"sortOrder":1},{"answerId":31204,"multilingualAnswerTexts":{"cs":"Nízký tlak v pneumatikách. "},"mediaContent":null,"sortOrder":2},{"answerId":31205,"multilingualAnswerTexts":{"cs":"Nedostatečná rychlost jízdy."},"mediaContent":null,"sortOrder":3}],"correctAnswerId":31204,"mediaContent":null},{"id":5508,"questionCode":"RP2210027","questionTemplateId":2,"noteDisplayTypeCode":"XNA","questionFrameDisplayTypeCode":"XNA","answerTextDisplayTypeCode":"ALWAYS","questionTextDisplayTypeCode":"XNA","questionText":"Nedodržení bezpečné vzdálenosti za vpředu jedoucím vozidlem je v ČR:","explanationNote":null,"maxNoOfDisplays":-1,"maxPostDisplayTime":-1,"basketScopeId":10,"basketScopeOrder":0,"pointsCount":2,"validFrom":null,"validTo":null,"answersOrder":"1,2,3","questionAnswers":[{"answerId":3429705,"multilingualAnswerTexts":{"cs":"jednou z nejméně častých příčin vzniku dopravních nehod."},"mediaContent":null,"sortOrder":1},{"answerId":3429706,"multilingualAnswerTexts":{"cs":"jedním z faktorů, který nemá na bezpečnost silničního provozu významný vliv."},"mediaContent":null,"sortOrder":2},{"answerId":3429707,"multilingualAnswerTexts":{"cs":"jednou z nejčastějších příčin vzniku dopravních nehod."},"mediaContent":null,"sortOrder":3}],"correctAnswerId":3429707,"mediaContent":{"mediaUrl":"/binary_content_storage//Q_W_5508.png","mediaDataHash":"4fef7ec09840b19cd6a6436e5d72fe6b3b191f3fab23afe25bd72fe61f4048ba","mediaFormatCode":"image_png","isFullScreen":false,"printMediaName":"Q_P_5508.png"}},{"id":5519,"questionCode":"RP2210038","questionTemplateId":2,"noteDisplayTypeCode":"XNA","questionFrameDisplayTypeCode":"XNA","answerTextDisplayTypeCode":"ALWAYS","questionTextDisplayTypeCode":"XNA","questionText":"Airbag:","explanationNote":null,"maxNoOfDisplays":-1,"maxPostDisplayTime":-1,"basketScopeId":10,"basketScopeOrder":0,"pointsCount":2,"validFrom":null,"validTo":null,"answersOrder":"1,2,3","questionAnswers":[{"answerId":3429738,"multilingualAnswerTexts":{"cs":"Plní svou funkci pouze při řádném užití bezpečnostních pásů."},"mediaContent":null,"sortOrder":1},{"answerId":3429739,"multilingualAnswerTexts":{"cs":"Plně nahrazuje funkci bezpečnostních pásů."},"mediaContent":null,"sortOrder":2},{"answerId":3429740,"multilingualAnswerTexts":{"cs":"Aktivuje se pouze při zapnutí bezpečnostního pásu."},"mediaContent":null,"sortOrder":3}],"correctAnswerId":3429738,"mediaContent":{"mediaUrl":"/binary_content_storage//Q_W_5519.png","mediaDataHash":"16445bea8989ac799ec41e40decb9777deebadab07428890a969ee8aef35a83f","mediaFormatCode":"image_png","isFullScreen":false,"printMediaName":"Q_P_5519.png"}}]},{"basketScopeId":11,"basketScopeName":"Znalost dopravních značek, světelných a akustických signálů","study":null,"questions":[{"id":2039,"questionCode":"RP1401074","questionTemplateId":2,"noteDisplayTypeCode":"XNA","questionFrameDisplayTypeCode":"XNA","answerTextDisplayTypeCode":"ALWAYS","questionTextDisplayTypeCode":"XNA","questionText":"Tato dopravní značka: ","explanationNote":null,"maxNoOfDisplays":-1,"maxPostDisplayTime":-1,"basketScopeId":11,"basketScopeOrder":0,"pointsCount":1,"validFrom":null,"validTo":null,"answersOrder":"1,2,3","questionAnswers":[{"answerId":19756,"multilingualAnswerTexts":{"cs":"Zakazuje vjezd vozidlům vyznačených druhů."},"mediaContent":null,"sortOrder":1},{"answerId":19757,"multilingualAnswerTexts":{"cs":"Povoluje vjezd  vozidlům vyznačených druhů. Nevyznačená vozidla mají vjezd zakázán."},"mediaContent":null,"sortOrder":2},{"answerId":19758,"multilingualAnswerTexts":{"cs":"Zakazuje vjezd všem motorovým i nemotorovým vozidlům."},"mediaContent":null,"sortOrder":3}],"correctAnswerId":19756,"mediaContent":{"mediaUrl":"/binary_content_storage//Q_W_2039.jpg","mediaDataHash":"342fa186b27e235872a64c6f685c5a2ea0345740b04e26bec4238eebce272095","mediaFormatCode":"image_jpg","isFullScreen":false,"printMediaName":"Q_W_2039.jpg"}},{"id":2215,"questionCode":"RP0605331","questionTemplateId":3,"noteDisplayTypeCode":"XNA","questionFrameDisplayTypeCode":"XNA","answerTextDisplayTypeCode":"ALWAYS","questionTextDisplayTypeCode":"XNA","questionText":"Která z vyobrazených dopravních značek označuje hlavní pozemní komunikaci.","explanationNote":null,"maxNoOfDisplays":-1,"maxPostDisplayTime":-1,"basketScopeId":11,"basketScopeOrder":0,"pointsCount":1,"validFrom":null,"validTo":null,"answersOrder":"1,2,3","questionAnswers":[{"answerId":22261,"multilingualAnswerTexts":{"cs":"."},"mediaContent":{"mediaUrl":"/binary_content_storage/A_W_2215_22261.gif","mediaDataHash":"dbd0fa6c08e2e041f1a86ddddb94dfcb11fbd171c7ab51635ceafebb2bef4a80","mediaFormatCode":"image_gif","isFullScreen":false,"printMediaName":"A_W_2215_22261.gif"},"sortOrder":1},{"answerId":22262,"multilingualAnswerTexts":{"cs":"."},"mediaContent":{"mediaUrl":"/binary_content_storage/A_W_2215_22262.gif","mediaDataHash":"ffaf1380b9d465a40eb928711f807f70fade317821040287ac90f4f805fcb0e7","mediaFormatCode":"image_gif","isFullScreen":false,"printMediaName":"A_W_2215_22262.gif"},"sortOrder":2},{"answerId":22263,"multilingualAnswerTexts":{"cs":"."},"mediaContent":{"mediaUrl":"/binary_content_storage/A_W_2215_22263.gif","mediaDataHash":"8c68eb29435a4ccedd68ac62504bb8c116a42e9e0336677280c820f242b5789a","mediaFormatCode":"image_gif","isFullScreen":false,"printMediaName":"A_W_2215_22263.gif"},"sortOrder":3}],"correctAnswerId":22261,"mediaContent":null},{"id":5667,"questionCode":"RP2407012","questionTemplateId":2,"noteDisplayTypeCode":"XNA","questionFrameDisplayTypeCode":"XNA","answerTextDisplayTypeCode":"ALWAYS","questionTextDisplayTypeCode":"XNA","questionText":"Jak se zachová řidič v případě, že vyjíždí z komunikace označené vyobrazenými sloupky?","explanationNote":null,"maxNoOfDisplays":-1,"maxPostDisplayTime":-1,"basketScopeId":11,"basketScopeOrder":0,"pointsCount":1,"validFrom":null,"validTo":null,"answersOrder":"1,2,3","questionAnswers":[{"answerId":3430180,"multilingualAnswerTexts":{"cs":"Dá přednost v jízdě vozidlům, přijíždějícím zprava."},"mediaContent":null,"sortOrder":1},{"answerId":3430181,"multilingualAnswerTexts":{"cs":"Dá přednost v jízdě všem vozidlům, jedoucím po komunikaci, na kterou vyjíždí."},"mediaContent":null,"sortOrder":2},{"answerId":3430182,"multilingualAnswerTexts":{"cs":"Dá přednost v jízdě vozidlům přijíždějícím zleva."},"mediaContent":null,"sortOrder":3}],"correctAnswerId":3430181,"mediaContent":{"mediaUrl":"/binary_content_storage//Q_W_5667.png","mediaDataHash":"553e2e145ab653ee1cd87a571bc96d8971cf924e73cc8e7a35f3297a7ccf68e8","mediaFormatCode":"image_png","isFullScreen":false,"printMediaName":"Q_P_5667.png"}}]},{"basketScopeId":12,"basketScopeName":"Schopnost řešení dopravních situací","study":null,"questions":[{"id":2234,"questionCode":"RP0605247","questionTemplateId":2,"noteDisplayTypeCode":"XNA","questionFrameDisplayTypeCode":"XNA","answerTextDisplayTypeCode":"ALWAYS","questionTextDisplayTypeCode":"XNA","questionText":"Vozidla projedou křižovatkou v pořadí:","explanationNote":null,"maxNoOfDisplays":-1,"maxPostDisplayTime":-1,"basketScopeId":12,"basketScopeOrder":0,"pointsCount":4,"validFrom":null,"validTo":null,"answersOrder":"1,2,3","questionAnswers":[{"answerId":21558,"multilingualAnswerTexts":{"cs":"1. vozidlo z výhledu, 2. bílé vozidlo, 3. červené vozidlo."},"mediaContent":null,"sortOrder":1},{"answerId":21559,"multilingualAnswerTexts":{"cs":"1. bílé vozidlo, 2. červené vozidlo, 3. vozidlo z výhledu."},"mediaContent":null,"sortOrder":2},{"answerId":21560,"multilingualAnswerTexts":{"cs":"1. vozidlo z výhledu, 2. červené vozidlo, 3. bílé vozidlo."},"mediaContent":null,"sortOrder":3}],"correctAnswerId":21560,"mediaContent":{"mediaUrl":"/binary_content_storage//Q_W_2234.mp4","mediaDataHash":"b26357ae5004aecea8fb332c1b63c213ee940741b155179fd477d5aa9560c548","mediaFormatCode":"video_mp4","isFullScreen":false,"printMediaName":"Q_P_2234.jpg"}},{"id":3052,"questionCode":"RP0606240","questionTemplateId":2,"noteDisplayTypeCode":"XNA","questionFrameDisplayTypeCode":"XNA","answerTextDisplayTypeCode":"ALWAYS","questionTextDisplayTypeCode":"XNA","questionText":"Řidič porušuje zákon, pokud přes vyobrazený železniční přejezd přejíždí:","explanationNote":null,"maxNoOfDisplays":-1,"maxPostDisplayTime":-1,"basketScopeId":12,"basketScopeOrder":0,"pointsCount":4,"validFrom":null,"validTo":null,"answersOrder":"1,2,3","questionAnswers":[{"answerId":29700,"multilingualAnswerTexts":{"cs":"Rychlostí 30 km/h."},"mediaContent":null,"sortOrder":1},{"answerId":29701,"multilingualAnswerTexts":{"cs":"Rychlostí 25 km/h."},"mediaContent":null,"sortOrder":2},{"answerId":29702,"multilingualAnswerTexts":{"cs":"Rychlostí 35 km/h."},"mediaContent":null,"sortOrder":3}],"correctAnswerId":29702,"mediaContent":{"mediaUrl":"/binary_content_storage//Q_W_3052.mp4","mediaDataHash":"8e5beb58367f847ff45a38f862c281ce1ca3657387453aab54e4c70cca96491c","mediaFormatCode":"video_mp4","isFullScreen":false,"printMediaName":"Q_P_3052.jpg"}},{"id":105507,"questionCode":"RP2509026","questionTemplateId":4,"noteDisplayTypeCode":"ALWAYS","questionFrameDisplayTypeCode":"QTEXT","answerTextDisplayTypeCode":"ALWAYS","questionTextDisplayTypeCode":"ALWAYS","questionText":"Ve vyobrazené dopravní situaci:","explanationNote":"Spusťte animaci tlačítkem „Přehrát“ (kliknutím na video). Pozorně sledujte situaci. Následně odpovězte na otázku.","maxNoOfDisplays":-1,"maxPostDisplayTime":-1,"basketScopeId":12,"basketScopeOrder":0,"pointsCount":4,"validFrom":null,"validTo":null,"answersOrder":"1,2,3","questionAnswers":[{"answerId":8446827,"multilingualAnswerTexts":{"cs":"řidič dodávky nesmí použít směrové světlo před přechodem pro chodce."},"mediaContent":null,"sortOrder":1},{"answerId":8446828,"multilingualAnswerTexts":{"cs":"řidič (cyklista) nesmí předjíždět na přechodu pro chodce a bezprostředně před ním."},"mediaContent":null,"sortOrder":2},{"answerId":8446829,"multilingualAnswerTexts":{"cs":"chodec vstoupil na vozovku v době, kdy vozidlo muselo náhle změnit směr a rychlost jízdy a tím nerespektoval pravidla silničního provozu."},"mediaContent":null,"sortOrder":3}],"correctAnswerId":8446828,"mediaContent":{"mediaUrl":"/binary_content_storage//5775af948bda4982ae29fcf86afb287c.mp4","mediaDataHash":"AB90D8D32DBE43F64D2BB385293C4ED69C3930359BAA52C5DEA719834A651788","mediaFormatCode":"video/mp4","isFullScreen":true,"printMediaName":"f493d45868344871b8a4d342b321139d.png"}}]},{"basketScopeId":13,"basketScopeName":"Znalost předpisů o podmínkách provozu vozidel","study":null,"questions":[{"id":3176,"questionCode":"RP0606364","questionTemplateId":1,"noteDisplayTypeCode":"XNA","questionFrameDisplayTypeCode":"XNA","answerTextDisplayTypeCode":"ALWAYS","questionTextDisplayTypeCode":"XNA","questionText":"Jiná než předepsaná nebo povolená světelná zařízení:","explanationNote":null,"maxNoOfDisplays":-1,"maxPostDisplayTime":-1,"basketScopeId":13,"basketScopeOrder":0,"pointsCount":1,"validFrom":null,"validTo":null,"answersOrder":"1,2,3","questionAnswers":[{"answerId":31062,"multilingualAnswerTexts":{"cs":"Nesmí být na vozidle použita."},"mediaContent":null,"sortOrder":1},{"answerId":31063,"multilingualAnswerTexts":{"cs":"Smí být na vozidle použita pouze za předpokladu, že jejich užití nebude obtěžovat ostatní účastníky provozu na pozemních komunikacích."},"mediaContent":null,"sortOrder":2},{"answerId":31064,"multilingualAnswerTexts":{"cs":"Smí být použita pouze při tuningové úpravě vozidla."},"mediaContent":null,"sortOrder":3}],"correctAnswerId":31062,"mediaContent":null},{"id":3257,"questionCode":"RP0606474","questionTemplateId":1,"noteDisplayTypeCode":"XNA","questionFrameDisplayTypeCode":"XNA","answerTextDisplayTypeCode":"ALWAYS","questionTextDisplayTypeCode":"XNA","questionText":"Pro spojování vozidel do jízdních souprav s nebrzděným přívěsem, jehož největší přípustná hmotnost nepřevyšuje 750 kg, platí že:  ","explanationNote":null,"maxNoOfDisplays":-1,"maxPostDisplayTime":-1,"basketScopeId":13,"basketScopeOrder":0,"pointsCount":1,"validFrom":null,"validTo":null,"answersOrder":"1,2,3","questionAnswers":[{"answerId":31621,"multilingualAnswerTexts":{"cs":"Hmotnost přívěsu není nijak vázána na technickou specifikaci tažného vozidla."},"mediaContent":null,"sortOrder":1},{"answerId":31622,"multilingualAnswerTexts":{"cs":"Přívěs musí být vzadu viditelně označen symbolem dopravní značky \u0022Jiné nebezpečí\u0022."},"mediaContent":null,"sortOrder":2},{"answerId":31623,"multilingualAnswerTexts":{"cs":"Okamžitá hmotnost přívěsu nesmí překročit největší povolenou hmotnost pro nebrzděné přívěsy, jež je uvedena v technickém průkazu a osvědčení o registraci konkrétního tažného vozidla."},"mediaContent":null,"sortOrder":3}],"correctAnswerId":31623,"mediaContent":null}]},{"basketScopeId":14,"basketScopeName":"Znalost předpisů souvisejících s provozem","study":null,"questions":[{"id":2311,"questionCode":"RP0605373","questionTemplateId":1,"noteDisplayTypeCode":"XNA","questionFrameDisplayTypeCode":"XNA","answerTextDisplayTypeCode":"ALWAYS","questionTextDisplayTypeCode":"XNA","questionText":"Ten, kdo se v rozporu se zákonem nepodrobil pravidelné lékařské prohlídce a není proto držitelem platného posudku o zdravotní způsobilosti:","explanationNote":null,"maxNoOfDisplays":-1,"maxPostDisplayTime":-1,"basketScopeId":14,"basketScopeOrder":0,"pointsCount":2,"validFrom":null,"validTo":null,"answersOrder":"1,2,3","questionAnswers":[{"answerId":22508,"multilingualAnswerTexts":{"cs":"Je zdravotně nezpůsobilý k řízení motorových vozidel."},"mediaContent":null,"sortOrder":1},{"answerId":22509,"multilingualAnswerTexts":{"cs":"Je zdravotně způsobilý k řízení motorových vozidel do doby, než se pravidelné lékařské prohlídce podrobí, nejdéle však po dobu šesti měsíců."},"mediaContent":null,"sortOrder":2},{"answerId":22510,"multilingualAnswerTexts":{"cs":"Ztrácí řidičské oprávnění."},"mediaContent":null,"sortOrder":3}],"correctAnswerId":22508,"mediaContent":null},{"id":5609,"questionCode":"RP2310001","questionTemplateId":2,"noteDisplayTypeCode":"XNA","questionFrameDisplayTypeCode":"XNA","answerTextDisplayTypeCode":"ALWAYS","questionTextDisplayTypeCode":"XNA","questionText":"Smí řidič s řidičským oprávněním skupiny B řídit soupravu vozidel, kdy osobní automobil má největší povolenou hmotnost 2 050 kg a provozní hmotnost 1 500 kg a přípojné vozidlo má největší povolenou hmotnost 1 650 kg a provozní hmotnost 900 kg?","explanationNote":null,"maxNoOfDisplays":-1,"maxPostDisplayTime":-1,"basketScopeId":14,"basketScopeOrder":0,"pointsCount":2,"validFrom":null,"validTo":null,"answersOrder":"1,2,3","questionAnswers":[{"answerId":3430007,"multilingualAnswerTexts":{"cs":"Smí. Pro spojení vozidel do soupravy se sčítají provozní hmotnosti každého z vozidel soupravy."},"mediaContent":null,"sortOrder":1},{"answerId":3430008,"multilingualAnswerTexts":{"cs":"Nesmí. V případě, kdy přípojné vozidlo převyšuje 750 kg největší povolené hmotnosti,nesmí největší povolená hmotnost jízdní soupravy pro řidičské oprávnění skupiny B převýšit 3 500 kg."},"mediaContent":null,"sortOrder":2},{"answerId":3430009,"multilingualAnswerTexts":{"cs":"Smí. Pro spojení vozidel do soupravy je rozhodující součet okamžitých hmotností vozidel soupravy, který nesmí překročit 3 500 kg."},"mediaContent":null,"sortOrder":3}],"correctAnswerId":3430008,"mediaContent":{"mediaUrl":"/binary_content_storage//Q_W_5609.png","mediaDataHash":"6c10cb30a913a8a3562d002875daa2ec45c3a783fae6c10d5ec149d2210408ff","mediaFormatCode":"image_png","isFullScreen":false,"printMediaName":"Q_P_5609.png"}}]},{"basketScopeId":15,"basketScopeName":"Znalost zdravotnické přípravy","study":null,"questions":[{"id":104489,"questionCode":"RP1102023","questionTemplateId":1,"noteDisplayTypeCode":"XNA","questionFrameDisplayTypeCode":"XNA","answerTextDisplayTypeCode":"ALWAYS","questionTextDisplayTypeCode":"XNA","questionText":"Po zahájení resuscitace je nejdůležitější:","explanationNote":null,"maxNoOfDisplays":-1,"maxPostDisplayTime":-1,"basketScopeId":15,"basketScopeOrder":0,"pointsCount":1,"validFrom":null,"validTo":null,"answersOrder":"1,2,3","questionAnswers":[{"answerId":8438512,"multilingualAnswerTexts":{"cs":"resuscitovat v přesně daném poměru 30:2"},"mediaContent":null,"sortOrder":1},{"answerId":8438514,"multilingualAnswerTexts":{"cs":"resuscitaci nepřerušovat do příjezdu ZS, obnovení dýchání nebo vlastního vyčerpání"},"mediaContent":null,"sortOrder":2},{"answerId":8438516,"multilingualAnswerTexts":{"cs":"pravidelně kontrolovat puls a dech poraněného"},"mediaContent":null,"sortOrder":3}],"correctAnswerId":8438514,"mediaContent":null}]}],"clientTestEndTime":null,"clientTestStartTime":null,"study":null}');
+            var sampleTest;
+            setTimeout(() => {
+                    sampleTest = new SampleTest(
+                    {"candidateTestCode":null,"modelTestName":null,"testTime":30,"testType":"B","basketScopes":[{"basketScopeId":9,"basketScopeName":"Znalost pravidel provozu na pozemních komunikacích","study":null,"questions":[{"id":1545,"questionCode":"RP0604332","questionTemplateId":1,"noteDisplayTypeCode":"XNA","questionFrameDisplayTypeCode":"XNA","answerTextDisplayTypeCode":"ALWAYS","questionTextDisplayTypeCode":"XNA","questionText":"Před železničním přejezdem, u kterého je umístěna dopravní značka \u0022Stůj, dej přednost v jízdě!\u0022, musí řidič zastavit vozidlo:\r\n","explanationNote":null,"maxNoOfDisplays":-1,"maxPostDisplayTime":-1,"basketScopeId":9,"basketScopeOrder":0,"pointsCount":2,"validFrom":null,"validTo":null,"answersOrder":"1,2,3","questionAnswers":[{"answerId":14599,"multilingualAnswerTexts":{"cs":"Na takovém místě, odkud má náležitý rozhled na trať."},"mediaContent":null,"sortOrder":1},{"answerId":14600,"multilingualAnswerTexts":{"cs":"Nejdále 5 m za touto dopravní značkou."},"mediaContent":null,"sortOrder":2},{"answerId":14601,"multilingualAnswerTexts":{"cs":"Nejméně 5 m před železničním přejezdem."},"mediaContent":null,"sortOrder":3}],"correctAnswerId":14599,"mediaContent":null},{"id":2192,"questionCode":"RP0605324","questionTemplateId":1,"noteDisplayTypeCode":"XNA","questionFrameDisplayTypeCode":"XNA","answerTextDisplayTypeCode":"ALWAYS","questionTextDisplayTypeCode":"XNA","questionText":"Provozovatel silničního motorového vozidla nesmí provozovat na pozemních komunikacích vozidlo, které:","explanationNote":null,"maxNoOfDisplays":-1,"maxPostDisplayTime":-1,"basketScopeId":9,"basketScopeOrder":0,"pointsCount":2,"validFrom":null,"validTo":null,"answersOrder":"1,2,3","questionAnswers":[{"answerId":22346,"multilingualAnswerTexts":{"cs":"Je technicky nezpůsobilé k provozu."},"mediaContent":null,"sortOrder":1},{"answerId":22347,"multilingualAnswerTexts":{"cs":"Není opatřeno dálniční známkou."},"mediaContent":null,"sortOrder":2},{"answerId":22348,"multilingualAnswerTexts":{"cs":"Má registrační značku jiného státu."},"mediaContent":null,"sortOrder":3}],"correctAnswerId":22346,"mediaContent":null},{"id":2280,"questionCode":"RP0605272","questionTemplateId":1,"noteDisplayTypeCode":"XNA","questionFrameDisplayTypeCode":"XNA","answerTextDisplayTypeCode":"ALWAYS","questionTextDisplayTypeCode":"XNA","questionText":"Nakládání či skládání nákladu na pozemní komunikaci:","explanationNote":null,"maxNoOfDisplays":-1,"maxPostDisplayTime":-1,"basketScopeId":9,"basketScopeOrder":0,"pointsCount":2,"validFrom":null,"validTo":null,"answersOrder":"1,2,3","questionAnswers":[{"answerId":22090,"multilingualAnswerTexts":{"cs":"Je dovoleno jen tehdy, nelze-li to provést mimo pozemní komunikaci."},"mediaContent":null,"sortOrder":1},{"answerId":22091,"multilingualAnswerTexts":{"cs":"Je zakázáno. Výjimku může udělit příslušný útvar Policie České republiky."},"mediaContent":null,"sortOrder":2},{"answerId":22092,"multilingualAnswerTexts":{"cs":"Je dovoleno, s výjimkou skládání sypkých substrátů (např. písku).\r\n"},"mediaContent":null,"sortOrder":3}],"correctAnswerId":22090,"mediaContent":null},{"id":2286,"questionCode":"RP0605278","questionTemplateId":1,"noteDisplayTypeCode":"XNA","questionFrameDisplayTypeCode":"XNA","answerTextDisplayTypeCode":"ALWAYS","questionTextDisplayTypeCode":"XNA","questionText":"Při přepravě nákladu nesmějí po straně z vozidla vyčnívat:\r\n","explanationNote":null,"maxNoOfDisplays":-1,"maxPostDisplayTime":-1,"basketScopeId":9,"basketScopeOrder":0,"pointsCount":2,"validFrom":null,"validTo":null,"answersOrder":"1,2,3","questionAnswers":[{"answerId":22108,"multilingualAnswerTexts":{"cs":"Předměty, které lze snadno přehlédnout, jako jsou například jednotlivé tyče nebo roury."},"mediaContent":null,"sortOrder":1},{"answerId":22109,"multilingualAnswerTexts":{"cs":"Žádné předměty."},"mediaContent":null,"sortOrder":2},{"answerId":22110,"multilingualAnswerTexts":{"cs":"Žádné předměty, které nejsou viditelně označeny červeným praporkem o rozměrech nejméně 30 x 30 cm."},"mediaContent":null,"sortOrder":3}],"correctAnswerId":22108,"mediaContent":null},{"id":2847,"questionCode":"RP0606133","questionTemplateId":1,"noteDisplayTypeCode":"XNA","questionFrameDisplayTypeCode":"XNA","answerTextDisplayTypeCode":"ALWAYS","questionTextDisplayTypeCode":"XNA","questionText":"Řidič smí jet jen takovou rychlostí:","explanationNote":null,"maxNoOfDisplays":-1,"maxPostDisplayTime":-1,"basketScopeId":9,"basketScopeOrder":0,"pointsCount":2,"validFrom":null,"validTo":null,"answersOrder":"1,2,3","questionAnswers":[{"answerId":27969,"multilingualAnswerTexts":{"cs":"Aby byl schopen zastavit vozidlo, když mu nedá jiný řidič přednost v jízdě."},"mediaContent":null,"sortOrder":1},{"answerId":27970,"multilingualAnswerTexts":{"cs":"Aby byl schopen zastavit vozidlo na vzdálenost 100 m."},"mediaContent":null,"sortOrder":2},{"answerId":27971,"multilingualAnswerTexts":{"cs":"Aby byl schopen zastavit vozidlo na vzdálenost, na kterou má rozhled."},"mediaContent":null,"sortOrder":3}],"correctAnswerId":27971,"mediaContent":null},{"id":2932,"questionCode":"RP0606182","questionTemplateId":1,"noteDisplayTypeCode":"XNA","questionFrameDisplayTypeCode":"XNA","answerTextDisplayTypeCode":"ALWAYS","questionTextDisplayTypeCode":"XNA","questionText":"Na dálnici a na silnici pro motorová vozidla je zastavení a stání dovoleno:","explanationNote":null,"maxNoOfDisplays":-1,"maxPostDisplayTime":-1,"basketScopeId":9,"basketScopeOrder":0,"pointsCount":2,"validFrom":null,"validTo":null,"answersOrder":"1,2,3","questionAnswers":[{"answerId":28590,"multilingualAnswerTexts":{"cs":"Jen na místech označených jako parkoviště."},"mediaContent":null,"sortOrder":1},{"answerId":28591,"multilingualAnswerTexts":{"cs":"Jen na krajnici nebo na středním dělícím pásu."},"mediaContent":null,"sortOrder":2},{"answerId":28592,"multilingualAnswerTexts":{"cs":"Kdekoliv, pokud tím nejsou ohroženi ani omezeni řidiči ostatních vozidel jedoucích po dálnici nebo silnici pro motorová vozidla. "},"mediaContent":null,"sortOrder":3}],"correctAnswerId":28590,"mediaContent":null},{"id":4327,"questionCode":"RP1401009","questionTemplateId":1,"noteDisplayTypeCode":"XNA","questionFrameDisplayTypeCode":"XNA","answerTextDisplayTypeCode":"ALWAYS","questionTextDisplayTypeCode":"XNA","questionText":"\u0022Chodec\u0022:","explanationNote":null,"maxNoOfDisplays":-1,"maxPostDisplayTime":-1,"basketScopeId":9,"basketScopeOrder":0,"pointsCount":2,"validFrom":null,"validTo":null,"answersOrder":"1,2,3","questionAnswers":[{"answerId":3424562,"multilingualAnswerTexts":{"cs":"Je i osoba, která vede psa."},"mediaContent":null,"sortOrder":1},{"answerId":3424563,"multilingualAnswerTexts":{"cs":"Není osoba, která se pohybuje pomocí ručního nebo motorového vozíku pro invalidy."},"mediaContent":null,"sortOrder":2},{"answerId":3424564,"multilingualAnswerTexts":{"cs":"Není osoba, která se pohybuje na kolečkových bruslích nebo obdobném sportovním vybavení."},"mediaContent":null,"sortOrder":3}],"correctAnswerId":3424562,"mediaContent":null},{"id":5383,"questionCode":"RP2110014","questionTemplateId":2,"noteDisplayTypeCode":"XNA","questionFrameDisplayTypeCode":"XNA","answerTextDisplayTypeCode":"ALWAYS","questionTextDisplayTypeCode":"XNA","questionText":"Technickou silniční kontrolou se mimo jiné rozumí kontrola technického stavu vozidla. Řidič motorového vozidla je povinen:","explanationNote":null,"maxNoOfDisplays":-1,"maxPostDisplayTime":-1,"basketScopeId":9,"basketScopeOrder":0,"pointsCount":2,"validFrom":null,"validTo":null,"answersOrder":"1,2,3","questionAnswers":[{"answerId":3429343,"multilingualAnswerTexts":{"cs":"Na výzvu policisty podrobit vozidlo technické silniční kontrole, pouze pokud uplynula doba 1 roku od řádné technické prohlídky vozidla."},"mediaContent":null,"sortOrder":1},{"answerId":3429344,"multilingualAnswerTexts":{"cs":"Na výzvu policisty podrobit vozidlo technické silniční kontrole."},"mediaContent":null,"sortOrder":2},{"answerId":3429345,"multilingualAnswerTexts":{"cs":"Na výzvu policisty podrobit vozidlo technické silniční kontrole v případě, kdy vozidlo vykazuje nebezpečnou závadu."},"mediaContent":null,"sortOrder":3}],"correctAnswerId":3429344,"mediaContent":{"mediaUrl":"/binary_content_storage//Q_W_5383.png","mediaDataHash":"96754849cb132c3aa988427d8f11642521bafcf37ff474250e21eb5d035fa034","mediaFormatCode":"image_png","isFullScreen":false,"printMediaName":"Q_P_5383.png"}},{"id":5596,"questionCode":"RP2306034","questionTemplateId":1,"noteDisplayTypeCode":"XNA","questionFrameDisplayTypeCode":"XNA","answerTextDisplayTypeCode":"ALWAYS","questionTextDisplayTypeCode":"XNA","questionText":"Smí osoba pohybující se pomocí ručního nebo motorového vozíku pro invalidy užít k jízdě chodník?","explanationNote":null,"maxNoOfDisplays":-1,"maxPostDisplayTime":-1,"basketScopeId":9,"basketScopeOrder":0,"pointsCount":2,"validFrom":null,"validTo":null,"answersOrder":"1,2,3","questionAnswers":[{"answerId":3429968,"multilingualAnswerTexts":{"cs":"Ano, jen neohrozí-li ostatní chodce."},"mediaContent":null,"sortOrder":1},{"answerId":3429969,"multilingualAnswerTexts":{"cs":"Ne."},"mediaContent":null,"sortOrder":2},{"answerId":3429970,"multilingualAnswerTexts":{"cs":"Ano. Pouze v obytné nebo pěší zóně."},"mediaContent":null,"sortOrder":3}],"correctAnswerId":3429968,"mediaContent":null},{"id":5598,"questionCode":"RP2306036","questionTemplateId":2,"noteDisplayTypeCode":"XNA","questionFrameDisplayTypeCode":"XNA","answerTextDisplayTypeCode":"ALWAYS","questionTextDisplayTypeCode":"XNA","questionText":"Smí řidič motorového vozidla z výhledu ve vyobrazené dopravní situaci předjet cyklistu?","explanationNote":null,"maxNoOfDisplays":-1,"maxPostDisplayTime":-1,"basketScopeId":9,"basketScopeOrder":0,"pointsCount":2,"validFrom":null,"validTo":null,"answersOrder":"1,2,3","questionAnswers":[{"answerId":3429974,"multilingualAnswerTexts":{"cs":"Ano, pokud má dostatečný výhled před vozidlo a pokud dodrží bezpečný boční odstup od cyklisty. Při předjíždění cyklisty řidič smí přejíždět podélnou čáru souvislou."},"mediaContent":null,"sortOrder":1},{"answerId":3429975,"multilingualAnswerTexts":{"cs":"Ne, při předjíždění cyklisty řidič nesmí přejíždět podélnou čáru souvislou. Nebylo by tak možné dodržet bezpečný boční odstup od cyklisty."},"mediaContent":null,"sortOrder":2},{"answerId":3429976,"multilingualAnswerTexts":{"cs":"Ano, ale pouze pokud nebude přejíždět ani nákladem přesahovat podélnou čáru souvislou a udrží bezpečný boční odstup 0,5 m od předjížděného cyklisty."},"mediaContent":null,"sortOrder":3}],"correctAnswerId":3429974,"mediaContent":{"mediaUrl":"/binary_content_storage//Q_W_5598.png","mediaDataHash":"e4c848a54aa3c192c580cc5f2c57a0c2706da480f20ea39f3bcd100220816b9e","mediaFormatCode":"image_png","isFullScreen":false,"printMediaName":"Q_P_5598.png"}}]},{"basketScopeId":10,"basketScopeName":"Znalost zásad bezpečné jízdy a ovládání vozidla","study":null,"questions":[{"id":2367,"questionCode":"RP0605394","questionTemplateId":1,"noteDisplayTypeCode":"XNA","questionFrameDisplayTypeCode":"XNA","answerTextDisplayTypeCode":"ALWAYS","questionTextDisplayTypeCode":"XNA","questionText":"Mezi prvky pasivní bezpečnosti patří:","explanationNote":null,"maxNoOfDisplays":-1,"maxPostDisplayTime":-1,"basketScopeId":10,"basketScopeOrder":0,"pointsCount":2,"validFrom":null,"validTo":null,"answersOrder":"1,2,3","questionAnswers":[{"answerId":23139,"multilingualAnswerTexts":{"cs":"Účinný brzdový systém."},"mediaContent":null,"sortOrder":1},{"answerId":23140,"multilingualAnswerTexts":{"cs":"Zádržné systémy."},"mediaContent":null,"sortOrder":2},{"answerId":23141,"multilingualAnswerTexts":{"cs":"Aerodynamická stabilita."},"mediaContent":null,"sortOrder":3}],"correctAnswerId":23140,"mediaContent":null},{"id":2438,"questionCode":"RP0606451","questionTemplateId":1,"noteDisplayTypeCode":"XNA","questionFrameDisplayTypeCode":"XNA","answerTextDisplayTypeCode":"ALWAYS","questionTextDisplayTypeCode":"XNA","questionText":"Co může vést ke smyku vozidla při průjezdu zatáčkami?","explanationNote":null,"maxNoOfDisplays":-1,"maxPostDisplayTime":-1,"basketScopeId":10,"basketScopeOrder":0,"pointsCount":2,"validFrom":null,"validTo":null,"answersOrder":"1,2,3","questionAnswers":[{"answerId":31203,"multilingualAnswerTexts":{"cs":"Jízda při středové dělicí čáře."},"mediaContent":null,"sortOrder":1},{"answerId":31204,"multilingualAnswerTexts":{"cs":"Nízký tlak v pneumatikách. "},"mediaContent":null,"sortOrder":2},{"answerId":31205,"multilingualAnswerTexts":{"cs":"Nedostatečná rychlost jízdy."},"mediaContent":null,"sortOrder":3}],"correctAnswerId":31204,"mediaContent":null},{"id":5508,"questionCode":"RP2210027","questionTemplateId":2,"noteDisplayTypeCode":"XNA","questionFrameDisplayTypeCode":"XNA","answerTextDisplayTypeCode":"ALWAYS","questionTextDisplayTypeCode":"XNA","questionText":"Nedodržení bezpečné vzdálenosti za vpředu jedoucím vozidlem je v ČR:","explanationNote":null,"maxNoOfDisplays":-1,"maxPostDisplayTime":-1,"basketScopeId":10,"basketScopeOrder":0,"pointsCount":2,"validFrom":null,"validTo":null,"answersOrder":"1,2,3","questionAnswers":[{"answerId":3429705,"multilingualAnswerTexts":{"cs":"jednou z nejméně častých příčin vzniku dopravních nehod."},"mediaContent":null,"sortOrder":1},{"answerId":3429706,"multilingualAnswerTexts":{"cs":"jedním z faktorů, který nemá na bezpečnost silničního provozu významný vliv."},"mediaContent":null,"sortOrder":2},{"answerId":3429707,"multilingualAnswerTexts":{"cs":"jednou z nejčastějších příčin vzniku dopravních nehod."},"mediaContent":null,"sortOrder":3}],"correctAnswerId":3429707,"mediaContent":{"mediaUrl":"/binary_content_storage//Q_W_5508.png","mediaDataHash":"4fef7ec09840b19cd6a6436e5d72fe6b3b191f3fab23afe25bd72fe61f4048ba","mediaFormatCode":"image_png","isFullScreen":false,"printMediaName":"Q_P_5508.png"}},{"id":5519,"questionCode":"RP2210038","questionTemplateId":2,"noteDisplayTypeCode":"XNA","questionFrameDisplayTypeCode":"XNA","answerTextDisplayTypeCode":"ALWAYS","questionTextDisplayTypeCode":"XNA","questionText":"Airbag:","explanationNote":null,"maxNoOfDisplays":-1,"maxPostDisplayTime":-1,"basketScopeId":10,"basketScopeOrder":0,"pointsCount":2,"validFrom":null,"validTo":null,"answersOrder":"1,2,3","questionAnswers":[{"answerId":3429738,"multilingualAnswerTexts":{"cs":"Plní svou funkci pouze při řádném užití bezpečnostních pásů."},"mediaContent":null,"sortOrder":1},{"answerId":3429739,"multilingualAnswerTexts":{"cs":"Plně nahrazuje funkci bezpečnostních pásů."},"mediaContent":null,"sortOrder":2},{"answerId":3429740,"multilingualAnswerTexts":{"cs":"Aktivuje se pouze při zapnutí bezpečnostního pásu."},"mediaContent":null,"sortOrder":3}],"correctAnswerId":3429738,"mediaContent":{"mediaUrl":"/binary_content_storage//Q_W_5519.png","mediaDataHash":"16445bea8989ac799ec41e40decb9777deebadab07428890a969ee8aef35a83f","mediaFormatCode":"image_png","isFullScreen":false,"printMediaName":"Q_P_5519.png"}}]},{"basketScopeId":11,"basketScopeName":"Znalost dopravních značek, světelných a akustických signálů","study":null,"questions":[{"id":2039,"questionCode":"RP1401074","questionTemplateId":2,"noteDisplayTypeCode":"XNA","questionFrameDisplayTypeCode":"XNA","answerTextDisplayTypeCode":"ALWAYS","questionTextDisplayTypeCode":"XNA","questionText":"Tato dopravní značka: ","explanationNote":null,"maxNoOfDisplays":-1,"maxPostDisplayTime":-1,"basketScopeId":11,"basketScopeOrder":0,"pointsCount":1,"validFrom":null,"validTo":null,"answersOrder":"1,2,3","questionAnswers":[{"answerId":19756,"multilingualAnswerTexts":{"cs":"Zakazuje vjezd vozidlům vyznačených druhů."},"mediaContent":null,"sortOrder":1},{"answerId":19757,"multilingualAnswerTexts":{"cs":"Povoluje vjezd  vozidlům vyznačených druhů. Nevyznačená vozidla mají vjezd zakázán."},"mediaContent":null,"sortOrder":2},{"answerId":19758,"multilingualAnswerTexts":{"cs":"Zakazuje vjezd všem motorovým i nemotorovým vozidlům."},"mediaContent":null,"sortOrder":3}],"correctAnswerId":19756,"mediaContent":{"mediaUrl":"/binary_content_storage//Q_W_2039.jpg","mediaDataHash":"342fa186b27e235872a64c6f685c5a2ea0345740b04e26bec4238eebce272095","mediaFormatCode":"image_jpg","isFullScreen":false,"printMediaName":"Q_W_2039.jpg"}},{"id":2215,"questionCode":"RP0605331","questionTemplateId":3,"noteDisplayTypeCode":"XNA","questionFrameDisplayTypeCode":"XNA","answerTextDisplayTypeCode":"ALWAYS","questionTextDisplayTypeCode":"XNA","questionText":"Která z vyobrazených dopravních značek označuje hlavní pozemní komunikaci.","explanationNote":null,"maxNoOfDisplays":-1,"maxPostDisplayTime":-1,"basketScopeId":11,"basketScopeOrder":0,"pointsCount":1,"validFrom":null,"validTo":null,"answersOrder":"1,2,3","questionAnswers":[{"answerId":22261,"multilingualAnswerTexts":{"cs":"."},"mediaContent":{"mediaUrl":"/binary_content_storage/A_W_2215_22261.gif","mediaDataHash":"dbd0fa6c08e2e041f1a86ddddb94dfcb11fbd171c7ab51635ceafebb2bef4a80","mediaFormatCode":"image_gif","isFullScreen":false,"printMediaName":"A_W_2215_22261.gif"},"sortOrder":1},{"answerId":22262,"multilingualAnswerTexts":{"cs":"."},"mediaContent":{"mediaUrl":"/binary_content_storage/A_W_2215_22262.gif","mediaDataHash":"ffaf1380b9d465a40eb928711f807f70fade317821040287ac90f4f805fcb0e7","mediaFormatCode":"image_gif","isFullScreen":false,"printMediaName":"A_W_2215_22262.gif"},"sortOrder":2},{"answerId":22263,"multilingualAnswerTexts":{"cs":"."},"mediaContent":{"mediaUrl":"/binary_content_storage/A_W_2215_22263.gif","mediaDataHash":"8c68eb29435a4ccedd68ac62504bb8c116a42e9e0336677280c820f242b5789a","mediaFormatCode":"image_gif","isFullScreen":false,"printMediaName":"A_W_2215_22263.gif"},"sortOrder":3}],"correctAnswerId":22261,"mediaContent":null},{"id":5667,"questionCode":"RP2407012","questionTemplateId":2,"noteDisplayTypeCode":"XNA","questionFrameDisplayTypeCode":"XNA","answerTextDisplayTypeCode":"ALWAYS","questionTextDisplayTypeCode":"XNA","questionText":"Jak se zachová řidič v případě, že vyjíždí z komunikace označené vyobrazenými sloupky?","explanationNote":null,"maxNoOfDisplays":-1,"maxPostDisplayTime":-1,"basketScopeId":11,"basketScopeOrder":0,"pointsCount":1,"validFrom":null,"validTo":null,"answersOrder":"1,2,3","questionAnswers":[{"answerId":3430180,"multilingualAnswerTexts":{"cs":"Dá přednost v jízdě vozidlům, přijíždějícím zprava."},"mediaContent":null,"sortOrder":1},{"answerId":3430181,"multilingualAnswerTexts":{"cs":"Dá přednost v jízdě všem vozidlům, jedoucím po komunikaci, na kterou vyjíždí."},"mediaContent":null,"sortOrder":2},{"answerId":3430182,"multilingualAnswerTexts":{"cs":"Dá přednost v jízdě vozidlům přijíždějícím zleva."},"mediaContent":null,"sortOrder":3}],"correctAnswerId":3430181,"mediaContent":{"mediaUrl":"/binary_content_storage//Q_W_5667.png","mediaDataHash":"553e2e145ab653ee1cd87a571bc96d8971cf924e73cc8e7a35f3297a7ccf68e8","mediaFormatCode":"image_png","isFullScreen":false,"printMediaName":"Q_P_5667.png"}}]},{"basketScopeId":12,"basketScopeName":"Schopnost řešení dopravních situací","study":null,"questions":[{"id":2234,"questionCode":"RP0605247","questionTemplateId":2,"noteDisplayTypeCode":"XNA","questionFrameDisplayTypeCode":"XNA","answerTextDisplayTypeCode":"ALWAYS","questionTextDisplayTypeCode":"XNA","questionText":"Vozidla projedou křižovatkou v pořadí:","explanationNote":null,"maxNoOfDisplays":-1,"maxPostDisplayTime":-1,"basketScopeId":12,"basketScopeOrder":0,"pointsCount":4,"validFrom":null,"validTo":null,"answersOrder":"1,2,3","questionAnswers":[{"answerId":21558,"multilingualAnswerTexts":{"cs":"1. vozidlo z výhledu, 2. bílé vozidlo, 3. červené vozidlo."},"mediaContent":null,"sortOrder":1},{"answerId":21559,"multilingualAnswerTexts":{"cs":"1. bílé vozidlo, 2. červené vozidlo, 3. vozidlo z výhledu."},"mediaContent":null,"sortOrder":2},{"answerId":21560,"multilingualAnswerTexts":{"cs":"1. vozidlo z výhledu, 2. červené vozidlo, 3. bílé vozidlo."},"mediaContent":null,"sortOrder":3}],"correctAnswerId":21560,"mediaContent":{"mediaUrl":"/binary_content_storage//Q_W_2234.mp4","mediaDataHash":"b26357ae5004aecea8fb332c1b63c213ee940741b155179fd477d5aa9560c548","mediaFormatCode":"video_mp4","isFullScreen":false,"printMediaName":"Q_P_2234.jpg"}},{"id":3052,"questionCode":"RP0606240","questionTemplateId":2,"noteDisplayTypeCode":"XNA","questionFrameDisplayTypeCode":"XNA","answerTextDisplayTypeCode":"ALWAYS","questionTextDisplayTypeCode":"XNA","questionText":"Řidič porušuje zákon, pokud přes vyobrazený železniční přejezd přejíždí:","explanationNote":null,"maxNoOfDisplays":-1,"maxPostDisplayTime":-1,"basketScopeId":12,"basketScopeOrder":0,"pointsCount":4,"validFrom":null,"validTo":null,"answersOrder":"1,2,3","questionAnswers":[{"answerId":29700,"multilingualAnswerTexts":{"cs":"Rychlostí 30 km/h."},"mediaContent":null,"sortOrder":1},{"answerId":29701,"multilingualAnswerTexts":{"cs":"Rychlostí 25 km/h."},"mediaContent":null,"sortOrder":2},{"answerId":29702,"multilingualAnswerTexts":{"cs":"Rychlostí 35 km/h."},"mediaContent":null,"sortOrder":3}],"correctAnswerId":29702,"mediaContent":{"mediaUrl":"/binary_content_storage//Q_W_3052.mp4","mediaDataHash":"8e5beb58367f847ff45a38f862c281ce1ca3657387453aab54e4c70cca96491c","mediaFormatCode":"video_mp4","isFullScreen":false,"printMediaName":"Q_P_3052.jpg"}},{"id":105507,"questionCode":"RP2509026","questionTemplateId":4,"noteDisplayTypeCode":"ALWAYS","questionFrameDisplayTypeCode":"QTEXT","answerTextDisplayTypeCode":"ALWAYS","questionTextDisplayTypeCode":"ALWAYS","questionText":"Ve vyobrazené dopravní situaci:","explanationNote":"Spusťte animaci tlačítkem „Přehrát“ (kliknutím na video). Pozorně sledujte situaci. Následně odpovězte na otázku.","maxNoOfDisplays":-1,"maxPostDisplayTime":-1,"basketScopeId":12,"basketScopeOrder":0,"pointsCount":4,"validFrom":null,"validTo":null,"answersOrder":"1,2,3","questionAnswers":[{"answerId":8446827,"multilingualAnswerTexts":{"cs":"řidič dodávky nesmí použít směrové světlo před přechodem pro chodce."},"mediaContent":null,"sortOrder":1},{"answerId":8446828,"multilingualAnswerTexts":{"cs":"řidič (cyklista) nesmí předjíždět na přechodu pro chodce a bezprostředně před ním."},"mediaContent":null,"sortOrder":2},{"answerId":8446829,"multilingualAnswerTexts":{"cs":"chodec vstoupil na vozovku v době, kdy vozidlo muselo náhle změnit směr a rychlost jízdy a tím nerespektoval pravidla silničního provozu."},"mediaContent":null,"sortOrder":3}],"correctAnswerId":8446828,"mediaContent":{"mediaUrl":"/binary_content_storage//5775af948bda4982ae29fcf86afb287c.mp4","mediaDataHash":"AB90D8D32DBE43F64D2BB385293C4ED69C3930359BAA52C5DEA719834A651788","mediaFormatCode":"video/mp4","isFullScreen":true,"printMediaName":"f493d45868344871b8a4d342b321139d.png"}}]},{"basketScopeId":13,"basketScopeName":"Znalost předpisů o podmínkách provozu vozidel","study":null,"questions":[{"id":3176,"questionCode":"RP0606364","questionTemplateId":1,"noteDisplayTypeCode":"XNA","questionFrameDisplayTypeCode":"XNA","answerTextDisplayTypeCode":"ALWAYS","questionTextDisplayTypeCode":"XNA","questionText":"Jiná než předepsaná nebo povolená světelná zařízení:","explanationNote":null,"maxNoOfDisplays":-1,"maxPostDisplayTime":-1,"basketScopeId":13,"basketScopeOrder":0,"pointsCount":1,"validFrom":null,"validTo":null,"answersOrder":"1,2,3","questionAnswers":[{"answerId":31062,"multilingualAnswerTexts":{"cs":"Nesmí být na vozidle použita."},"mediaContent":null,"sortOrder":1},{"answerId":31063,"multilingualAnswerTexts":{"cs":"Smí být na vozidle použita pouze za předpokladu, že jejich užití nebude obtěžovat ostatní účastníky provozu na pozemních komunikacích."},"mediaContent":null,"sortOrder":2},{"answerId":31064,"multilingualAnswerTexts":{"cs":"Smí být použita pouze při tuningové úpravě vozidla."},"mediaContent":null,"sortOrder":3}],"correctAnswerId":31062,"mediaContent":null},{"id":3257,"questionCode":"RP0606474","questionTemplateId":1,"noteDisplayTypeCode":"XNA","questionFrameDisplayTypeCode":"XNA","answerTextDisplayTypeCode":"ALWAYS","questionTextDisplayTypeCode":"XNA","questionText":"Pro spojování vozidel do jízdních souprav s nebrzděným přívěsem, jehož největší přípustná hmotnost nepřevyšuje 750 kg, platí že:  ","explanationNote":null,"maxNoOfDisplays":-1,"maxPostDisplayTime":-1,"basketScopeId":13,"basketScopeOrder":0,"pointsCount":1,"validFrom":null,"validTo":null,"answersOrder":"1,2,3","questionAnswers":[{"answerId":31621,"multilingualAnswerTexts":{"cs":"Hmotnost přívěsu není nijak vázána na technickou specifikaci tažného vozidla."},"mediaContent":null,"sortOrder":1},{"answerId":31622,"multilingualAnswerTexts":{"cs":"Přívěs musí být vzadu viditelně označen symbolem dopravní značky \u0022Jiné nebezpečí\u0022."},"mediaContent":null,"sortOrder":2},{"answerId":31623,"multilingualAnswerTexts":{"cs":"Okamžitá hmotnost přívěsu nesmí překročit největší povolenou hmotnost pro nebrzděné přívěsy, jež je uvedena v technickém průkazu a osvědčení o registraci konkrétního tažného vozidla."},"mediaContent":null,"sortOrder":3}],"correctAnswerId":31623,"mediaContent":null}]},{"basketScopeId":14,"basketScopeName":"Znalost předpisů souvisejících s provozem","study":null,"questions":[{"id":2311,"questionCode":"RP0605373","questionTemplateId":1,"noteDisplayTypeCode":"XNA","questionFrameDisplayTypeCode":"XNA","answerTextDisplayTypeCode":"ALWAYS","questionTextDisplayTypeCode":"XNA","questionText":"Ten, kdo se v rozporu se zákonem nepodrobil pravidelné lékařské prohlídce a není proto držitelem platného posudku o zdravotní způsobilosti:","explanationNote":null,"maxNoOfDisplays":-1,"maxPostDisplayTime":-1,"basketScopeId":14,"basketScopeOrder":0,"pointsCount":2,"validFrom":null,"validTo":null,"answersOrder":"1,2,3","questionAnswers":[{"answerId":22508,"multilingualAnswerTexts":{"cs":"Je zdravotně nezpůsobilý k řízení motorových vozidel."},"mediaContent":null,"sortOrder":1},{"answerId":22509,"multilingualAnswerTexts":{"cs":"Je zdravotně způsobilý k řízení motorových vozidel do doby, než se pravidelné lékařské prohlídce podrobí, nejdéle však po dobu šesti měsíců."},"mediaContent":null,"sortOrder":2},{"answerId":22510,"multilingualAnswerTexts":{"cs":"Ztrácí řidičské oprávnění."},"mediaContent":null,"sortOrder":3}],"correctAnswerId":22508,"mediaContent":null},{"id":5609,"questionCode":"RP2310001","questionTemplateId":2,"noteDisplayTypeCode":"XNA","questionFrameDisplayTypeCode":"XNA","answerTextDisplayTypeCode":"ALWAYS","questionTextDisplayTypeCode":"XNA","questionText":"Smí řidič s řidičským oprávněním skupiny B řídit soupravu vozidel, kdy osobní automobil má největší povolenou hmotnost 2 050 kg a provozní hmotnost 1 500 kg a přípojné vozidlo má největší povolenou hmotnost 1 650 kg a provozní hmotnost 900 kg?","explanationNote":null,"maxNoOfDisplays":-1,"maxPostDisplayTime":-1,"basketScopeId":14,"basketScopeOrder":0,"pointsCount":2,"validFrom":null,"validTo":null,"answersOrder":"1,2,3","questionAnswers":[{"answerId":3430007,"multilingualAnswerTexts":{"cs":"Smí. Pro spojení vozidel do soupravy se sčítají provozní hmotnosti každého z vozidel soupravy."},"mediaContent":null,"sortOrder":1},{"answerId":3430008,"multilingualAnswerTexts":{"cs":"Nesmí. V případě, kdy přípojné vozidlo převyšuje 750 kg největší povolené hmotnosti,nesmí největší povolená hmotnost jízdní soupravy pro řidičské oprávnění skupiny B převýšit 3 500 kg."},"mediaContent":null,"sortOrder":2},{"answerId":3430009,"multilingualAnswerTexts":{"cs":"Smí. Pro spojení vozidel do soupravy je rozhodující součet okamžitých hmotností vozidel soupravy, který nesmí překročit 3 500 kg."},"mediaContent":null,"sortOrder":3}],"correctAnswerId":3430008,"mediaContent":{"mediaUrl":"/binary_content_storage//Q_W_5609.png","mediaDataHash":"6c10cb30a913a8a3562d002875daa2ec45c3a783fae6c10d5ec149d2210408ff","mediaFormatCode":"image_png","isFullScreen":false,"printMediaName":"Q_P_5609.png"}}]},{"basketScopeId":15,"basketScopeName":"Znalost zdravotnické přípravy","study":null,"questions":[{"id":104489,"questionCode":"RP1102023","questionTemplateId":1,"noteDisplayTypeCode":"XNA","questionFrameDisplayTypeCode":"XNA","answerTextDisplayTypeCode":"ALWAYS","questionTextDisplayTypeCode":"XNA","questionText":"Po zahájení resuscitace je nejdůležitější:","explanationNote":null,"maxNoOfDisplays":-1,"maxPostDisplayTime":-1,"basketScopeId":15,"basketScopeOrder":0,"pointsCount":1,"validFrom":null,"validTo":null,"answersOrder":"1,2,3","questionAnswers":[{"answerId":8438512,"multilingualAnswerTexts":{"cs":"resuscitovat v přesně daném poměru 30:2"},"mediaContent":null,"sortOrder":1},{"answerId":8438514,"multilingualAnswerTexts":{"cs":"resuscitaci nepřerušovat do příjezdu ZS, obnovení dýchání nebo vlastního vyčerpání"},"mediaContent":null,"sortOrder":2},{"answerId":8438516,"multilingualAnswerTexts":{"cs":"pravidelně kontrolovat puls a dech poraněného"},"mediaContent":null,"sortOrder":3}],"correctAnswerId":8438514,"mediaContent":null}]}],"clientTestEndTime":null,"clientTestStartTime":null,"study":null},
+                    'TestEvaluationModalId',
+                    'TestTimeExpiredModalId',
+                    'aaa'
+                );
+            }, 500  //init width question buttons
+            )
+        });
+
+
+        function HelpModal() {
+            const selectors = {
+                helpModal: "#help-modal",
+                closeButton: "#close-button",
+                helpModalButton: "#help-modal-button"
+            }
+
+            const registerHandlers = () => {
+                // KLIKNUTÍ NA SCHOVÁNÍ OKNA
+                $(selectors.closeButton).on("click", () => {
+                    $(selectors.helpModal).hide();
+                });
+
+                // KLIKNUTÍ NA OTEVŘENÍ
+                $(selectors.helpModalButton).on("click", () => {
+                    $(selectors.helpModal).show();
+                });
+            }
+
+            const init = () => {
+                registerHandlers();
+            }
+
+            init();
+        }
+
+        function Answers(isMultipleChoice, handleOnAnswerClick) {
+            const selectors = {
+                answers: ".answer",
+                clickableAnswers: ".answer-clickable",
+                questionMarks: ".question-mark",
+                isCorrectData: "is-correct",
+                answerIdData: "answer-id",
+                optionData: "option-name"
+            }
+
+            const getAnswerSelectorByOptionName = (optionName) => {
+                return `${selectors.answers}[data-${selectors.optionData}=${optionName}]`;
+            }
+
+            const registerHandlers = () => {
+                // KLIKNUTÍ NA ODPOVĚĎ
+                $("body").on("click", selectors.clickableAnswers, (e) => {
+                    const questionMark = $(e.currentTarget).find(selectors.questionMarks);
+                    const isAnswerSelected = questionMark.is(":visible");
+
+                    if (isAnswerSelected) {
+                        questionMark.hide();
+                    } else {
+                        if (!isMultipleChoice) {
+                            $(selectors.questionMarks).hide();
+                        }
+                        questionMark.show();
+                        //jirak -- objekt otázky
+                        //alert(actualQuestion().Answers.length());
+                        //actualQuestion().Answers.find()
+                    }
+
+                    // Volání handleru po kliknutí
+                    if (handleOnAnswerClick !== undefined) {
+                        let answer = undefined;
+                        if (!isAnswerSelected) {
+                            answer = {
+                                isCorrect: $(e.currentTarget).data(selectors.isCorrectData),
+                                answerId: $(e.currentTarget).data(selectors.answerIdData)
+                            }
+                        }
+                        handleOnAnswerClick(answer);
+                    }
+                });
+
+                // OVLÁDÁNÍ TLAČÍTKY
+                $(document).keydown((e) => {
+                    let selectedElement;
+                    switch (e.code) {
+                        case "KeyA":
+                            selectedElement = $(getAnswerSelectorByOptionName("A"));
+                            break;
+                        case "KeyB":
+                            selectedElement = $(getAnswerSelectorByOptionName("B"));
+                            break;
+                        case "KeyC":
+                            selectedElement = $(getAnswerSelectorByOptionName("C"));
+                            break;
+                        case "KeyD":
+                            selectedElement = $(getAnswerSelectorByOptionName("D"));
+                            break;
+                        default:
+                            return;
+                    }
+                    //console.log(selectedElement)
+                    $(selectedElement).trigger("click");
+                });
+            }
+
+            const showCorrectAnswer = (answer) => {
+                const isCorrect = $(answer).data(selectors.isCorrectData);
+                if (isCorrect) {
+                    $(answer).addClass("answer-correct");
+                }
+                else {
+                    $(answer).addClass("answer-incorrect");
+                }
+            }
+
+            this.disableAnswersClick = () => {
+                $(selectors.answers).removeClass("answer-clickable");
+            }
+
+            this.showAllCorrectChildrenAnswers = (parentElement) => {
+                parentElement
+                    .find(selectors.answers)
+                    .each((_, element) => {
+                        showCorrectAnswer(element);
+                    });
+            }
+
+            this.selectAnswer = (answerId) => {
+                const answerToSelect = $(`${selectors.answers}[data-${selectors.answerIdData}=${answerId}]`);
+                const questionMark = answerToSelect.find(selectors.questionMarks);
+                questionMark.show();
+            }
+
+            const init = () => {
+                registerHandlers();
+            }
+
+            init();
+        }
+
+        function showOrangePipe(e) {
+
+
+        }
+        // jirak - question picker 3
+        function QuestionPicker(handleOnQuestionSelect) {
+            const selectors = {
+                scrollButtons: ".button-scroll",
+                questionSlideContent: "#question-slider-content",
+                questionSliderView: "#question-slider-view",
+                scrollRightButton: "#scroll-right-button",
+                scrollLeftButton: "#scroll-left-button",
+                basketScopeButtons: ".button-question",
+                activeQuestionButton: ".button-question.button-orange",
+                basketScope: ".question-slider-basketscope",
+                scrollDirectionData: "scroll-direction",
+                questionIndexData: "question-index",
+                basketScopeIndexData: "basketscope-index",
+                markIcons: ".mark-icon"
+            }
+            const viewElement = $(selectors.questionSliderView);
+            const viewWidth = viewElement.width();
+            const contentElement = $(selectors.questionSlideContent);
+            const contentWidth = contentElement.width();
+            // console.log(contentElement);
+            // console.log('width:'+contentElement.width())
+
+            const getContentCurrentLeftPosition = () => {
+                return contentElement.position().left;
+            }
+
+            const moveContent = (newContentLeftPosition) => {
+                // Povolení ovládacích tlačítek
+                shared.enableElement($(selectors.scrollButtons));
+
+                // Krajní pozice
+                // console.log('leftPositon:'  + newContentLeftPosition)
+                if (newContentLeftPosition <= Math.round(-(contentWidth - viewWidth))) {
+                    newContentLeftPosition = viewWidth - contentWidth;
+                    // console.log('content 369:'+contentWidth)
+                    // console.log('view:' + viewWidth)
+                    shared.disableElement($(selectors.scrollRightButton));
+                } else if (newContentLeftPosition >= 0) {
+                    newContentLeftPosition = 0;
+                    shared.disableElement($(selectors.scrollLeftButton));
+                }
+
+                // Posunutí obsahu
+                if (newContentLeftPosition !== getContentCurrentLeftPosition()) {
+                    // console.log("posouvam")
+                    if (viewWidth < contentWidth) {
+                        contentElement.animate({ left: newContentLeftPosition }, 120);
+                    }
+                }
+            }
+
+            this.scrollButtonClick = function (e, dir) {
+                let scrollDirection = 0;
+                console.log(e)
+                if (e.target) {
+                    scrollDirection = Number($(e.target).data(selectors.scrollDirectionData));
+                } else {
+                    scrollDirection = dir;
+                }
+
+                const moveSizePx = 4 * 45;
+                const contentActualLeftPosition = getContentCurrentLeftPosition();
+                const movePx = scrollDirection * moveSizePx;
+                let contentNewLeftPosition = Math.round(contentActualLeftPosition + movePx);
+                //Pracovne podmineno tlacitkem pro posun. pro pripad klavesnice nefunkcni protože nepoznám zda se má lišta posunout nebo ne
+                console.log(e.target)
+                if (e.target)
+                    moveContent(contentNewLeftPosition);
+
+            }
+
+
+            const registerHandlers = () => {
+                // KLIKNUTÍ NA SCROLL TLAČÍTKO
+                $(selectors.scrollButtons).on("click", this.scrollButtonClick)
+
+                // KLIKNUTÍ NA TLAČÍTKO OTÁZKY
+                $(selectors.basketScopeButtons).on("click", (e) => {
+                    const clickedButton = $(e.target);
+                    this.selectQuestion(clickedButton.data(selectors.basketScopeIndexData), clickedButton.data(selectors.questionIndexData));
+                });
+            }
+
+            this.setUnsetQuestionAsAnswered = (isQuestionAnswered) => {
+                const activeQuestionButton = $(selectors.activeQuestionButton);
+                if (isQuestionAnswered) {
+                    activeQuestionButton.addClass("button-answered");
+                } else {
+                    activeQuestionButton.removeClass("button-answered");
+                }
+            }
+
+            this.markUnmarkActualQuestion = (isCheckboxChecked) => {
+                const activeQuestionButton = $(selectors.activeQuestionButton);
+                const markIcon = activeQuestionButton.children(selectors.markIcons);
+
+                if (isCheckboxChecked) {
+                    markIcon.show();
+                } else {
+                    markIcon.hide();
+                }
+
+            }
+
+            this.selectQuestion = (basketScopeIndex, questionIndex) => {
+                const targetQuestionButton = $(`${selectors.basketScopeButtons}[data-${selectors.basketScopeIndexData}=${basketScopeIndex}][data-${selectors.questionIndexData}=${questionIndex}]`);
+                const activeQuestionButton = $(selectors.activeQuestionButton);
+
+                // Označení jíž označené otázky
+                if (basketScopeIndex === activeQuestionButton.data(selectors.basketScopeIndexData) && questionIndex === activeQuestionButton.data(selectors.questionIndexData)) {
+                    return
+                }
+
+                // Odebrání barevného označení otázky
+                activeQuestionButton.addClass("button-grey");
+                activeQuestionButton.removeClass("button-orange");
+                activeQuestionButton.closest(selectors.basketScope).removeClass("basketscope-active");
+
+                // Přidání barevného označení otázky
+                targetQuestionButton.removeClass("button-grey");
+                targetQuestionButton.addClass("button-orange");
+                targetQuestionButton.closest(selectors.basketScope).addClass("basketscope-active");
+
+                const questionSerialNumber = targetQuestionButton.text();
+                handleOnQuestionSelect(questionIndex, basketScopeIndex, questionSerialNumber);
+
+                // Posunutí obsahu
+                const targetQuestionButtonLeft = targetQuestionButton.position().left;
+                const targetQuestionButtonWidth = targetQuestionButton.outerWidth();
+
+                const contentActualLeftPosition = getContentCurrentLeftPosition();
+                let contentNewLeftPosition = getContentCurrentLeftPosition();
+
+                if (targetQuestionButtonLeft + contentActualLeftPosition < 0) {
+                    //console.log("option 1")
+                    contentNewLeftPosition = -targetQuestionButtonLeft;
+                } else if (targetQuestionButtonLeft + targetQuestionButtonWidth > viewWidth) {
+
+                    //console.log("option 2")
+                    //comment by not understanding reason
+                    // contentNewLeftPosition = -targetQuestionButtonLeft - targetQuestionButtonWidth + viewWidth;
+                }
+
+                //console.log('call from select question')
+                moveContent(contentNewLeftPosition);
+            }
+
+            const init = () => {
+                registerHandlers();
+                this.selectQuestion(0, 0);
+            }
+
+            init();
+        }
+
+        function SampleTest(sampleTestObj, confirmTestEvaluationModalId, testTimeExpiredModalId, confirmTestExitModalId) {
+            const selectors = {
+                actualQuestionNumber: "#actual-question-number",
+                actualQuestionCode:"#actual-question-code",
+                questionAnswerContainer: "#question-answer-container",
+                markQuestionCheckbox: "#mark-question-checkbox",
+                questionPoints: "#question-points",
+                questionPickerContainer: "#question-picker-container",
+                //jb comm//  antiFogeryToken: "input:hidden[name=\"__RequestVerificationToken\"]",
+                basketScopes: ".question-basketscope",
+                basketScopeIndexData: "basketscope-index",
+                answeredQuestionsCount: "#answered-Questions-count",
+                basketScopeContainer: "#question-basketscope-container",
+                nextQuestionButton: "#next-question-button",
+                previousQuestionButton: "#previous-question-button",
+                finishAndEvaluateTestButton: "#finish-and-evaluate-test-button"
+            }
+            let timerCountDown;
+            let questionPicker;
+            let basketScopes;
+            let helpModal;
+            let minutesForTest;
+            let actualBasketScopeIndex = 0;
+            let actualQuestionIndex = 0;
+            let answers;
+            let confirmTestEvaluationModal;
+            let testTimeExpiredModal;
+            let confirmExitTestModal;
+            let sampleTest;
+            const actualQuestion = () => {
+                //alert(basketScopes[actualBasketScopeIndex].questions[actualQuestionIndex].)
+                return basketScopes[actualBasketScopeIndex].questions[actualQuestionIndex];
+            }
+
+            //jirak test bundle 2
+
+            const handleOnQuestionRender = () => {
+                // Nastavení již vybrané odpovědi
+                var sa = actualQuestion().questionAnswers.find(item => item.isSelected === 1);
+                if (sa !== undefined) {
+                    //aq.questionAnswers.forEach(item => item.isSelected = 0);
+                    answers.selectAnswer(sa.answerId);
+                }
+            }
+
+            const handleOnQuestionSelect = (questionIndex, basketScopeIndex, questionSerialNumber) => {
+                actualQuestionIndex = questionIndex;
+                actualBasketScopeIndex = basketScopeIndex;
+
+                // Nastavení aktuálního čísla otázky
+                $(selectors.actualQuestionNumber).text(questionSerialNumber);
+
+                // Nastavení kódu otázky
+                $(selectors.actualQuestionCode).text(actualQuestion().questionCode);
+                console.log("actualQuestionCode: " + actualQuestion().questionCode);
+
+                // Nastavení bodů otázky
+                $(selectors.questionPoints).text(actualQuestion().pointsCount);
+
+                // Nastavení checkboxu označení otázky
+                const isQuestionMarked = actualQuestion().marked == undefined ? false : actualQuestion().marked;
+                $(selectors.markQuestionCheckbox).prop("checked", isQuestionMarked);
+
+                // Vykreslení otázky
+                shared.renderQuestion($(selectors.questionAnswerContainer), actualQuestion(), handleOnQuestionRender);
+
+                // Nastavení okruhu otázky
+                $(selectors.basketScopes).removeClass("question-basketscope-active");
+                const actualBasketScope = $(selectors.basketScopes + "[data-basketscope-index=" + basketScopeIndex + "]");
+                actualBasketScope.addClass("question-basketscope-active");
+                //window.abc = actualBasketScope;
+                //let actualBasketTopPosition = actualBasketScope.position().top;
+                //console.log(actualBasketTopPosition)
+                // $(selectors.basketScopeContainer).animate({ scrollTop: actualBasketScope.position().top }, 100);
+                actualBasketScope[0].scrollIntoView()
+
+                // Nastavení ovládacích tlačítek
+                $(selectors.nextQuestionButton).removeClass("button-disabled");
+                $(selectors.previousQuestionButton).removeClass("button-disabled");
+                if (actualBasketScopeIndex === basketScopes.length - 1 && actualQuestionIndex === basketScopes[actualBasketScopeIndex].questions.length - 1) {
+                    $(selectors.nextQuestionButton).addClass("button-disabled");
+                }
+                else if (actualBasketScopeIndex === 0 && actualQuestionIndex === 0) {
+                    $(selectors.previousQuestionButton).addClass("button-disabled");
+                }
+            }
+
+            const prepareFormAndSendToEvaluation = () => {
+                const form = new FormHandler("results", "/co/DLTest/Results")
+                //jb comm //  form.addRequestVerificationToken($(selectors.antiFogeryToken).val());
+                //jirak -
+
+                //var testJson = JSON.stringify(sampleTest);
+                let qaOnly = [];
+                sampleTest.basketScopes.forEach(b => {
+                    b.questions.forEach(q => {
+                        let qa = { question: q.id, answers: q.questionAnswers.filter(qa => qa.isSelected).map(f => f.answerId) }
+                        qaOnly.push(qa);
+                    })
+                })
+                // form.addTextInput('rawJson', testJson);
+                let bs = sampleTest.basketScopes.map(({ basketScopeId, basketScopeName }) => ({ basketScopeId, basketScopeName }))
+                form.addTextInput('rawJson', JSON.stringify({ bs:bs , testType: sampleTest.testType, qaList: qaOnly }));
+
+
+
+
+
+                basketScopes.forEach((basketScope, basketScopeIndex) => {
+                    let Questions = basketScope.questions;
+                    //jirak tady vyhodnoceni
+                    let basketScopeInput = `Test.QuestionBaskets[${basketScopeIndex}]`;
+
+                    form.addTextInput(`${basketScopeInput}.Id`, basketScope.id);
+                    Questions.forEach((question, questionIndex) => {
+                        let questionInput = `${basketScopeInput}.Questions[${questionIndex}]`;
+
+                        form.addTextInput(`${questionInput}.Id`, question.id);
+                        form.addNumberInput(`${questionInput}.Points`, question.countPoints);
+
+                        if (question.answer !== undefined) {
+                            form.addTextInput(`${questionInput}.Answer.Id`, question.answer.answerId);
+                            form.addTextInput(`${questionInput}.Answer.IsCorrect`, question.answer.isCorrect);
+                        }
+                    });
+                });
+                form.submit();
+            }
+
+            const handleOnAnswerClick = (selectedAnswer) => {
+                // Nastavení počítadla odpovězených otázek
+                let answeredQuestionsCount = Number($(selectors.answeredQuestionsCount).text());
+                let q = actualQuestion();
+                let someSelected = false;
+                if (q) {
+                    someSelected = q.questionAnswers.some(a => a.isSelected);
+                }
+                if (selectedAnswer === undefined) {
+                    if (someSelected == true) {
+                        answeredQuestionsCount--;
+                        q.questionAnswers.forEach(a => a.isSelected = false);
+                    }
+
+                    questionPicker.setUnsetQuestionAsAnswered(false);
+                } else if (actualQuestion().answer === undefined) {
+
+                    if (someSelected == false)
+                        answeredQuestionsCount++
+                    questionPicker.setUnsetQuestionAsAnswered(true);
+                }
+
+                $(selectors.answeredQuestionsCount).text(answeredQuestionsCount);
+
+                //jirak
+                //alert(actualQuestion().id);
+                // Přiřazení vybrané odepovědi k aktuální otázce
+                var aq = actualQuestion();
+                //alert(aq.questionAnswers[0].isSelected);
+                //console.log(selectedAnswer);
+
+                if (selectedAnswer) {
+                    aq.questionAnswers.forEach(item => item.isSelected = 0);
+                    aq.questionAnswers.find(item => item.answerId === selectedAnswer.answerId).isSelected = 1;
+                }
+
+                //actualQuestion().answer = selectedAnswer;
+
+                // Označení otázky jako zodpovězené
+                // questionPicker.setUnsetQuestionAsAnswered(selectedAnswer !== undefined);
+            }
+
+            const registerHandlers = () => {
+                // ZMĚNA ZAŠKRNUTÍ CHECKBOXU - OZNAČENÍ OTÁZKY
+                $(selectors.markQuestionCheckbox).change((e) => {
+                    const isChecked = e.currentTarget.checked;
+                    $(e.currentTarget).prop("checked", isChecked);
+
+                    questionPicker.markUnmarkActualQuestion(isChecked);
+                    actualQuestion().marked = isChecked;
+                });
+
+                // KLIKNUTÍ NA KOŠ OTÁZEK
+                $(selectors.basketScopes).on("click", (e) => {
+                    const basketScopeIndex = $(e.currentTarget).data(selectors.basketScopeIndexData);
+                    questionPicker.selectQuestion(basketScopeIndex, 0);
+                });
+
+                // TLAČÍTKO "DALŠÍ"
+                $(selectors.nextQuestionButton).on("click", () => {
+                    if (actualQuestionIndex === basketScopes[actualBasketScopeIndex].questions.length - 1) {
+                        questionPicker.selectQuestion(actualBasketScopeIndex + 1, 0);
+                    } else {
+                        questionPicker.selectQuestion(actualBasketScopeIndex, actualQuestionIndex + 1);
+                    }
+                });
+
+                // TLAČÍTKO "PŘEDCHOZÍ"
+                $(selectors.previousQuestionButton).on("click", () => {
+                    if (actualQuestionIndex === 0) {
+                        const previsouBasketIndex = actualBasketScopeIndex - 1;
+                        questionPicker.selectQuestion(previsouBasketIndex, basketScopes[previsouBasketIndex].questions.length - 1);
+                    } else {
+                        questionPicker.selectQuestion(actualBasketScopeIndex, actualQuestionIndex - 1);
+                    }
+                });
+
+                // TLAČÍTKO "UKONČIT TEST A VYHODNOTIT"
+                $(selectors.finishAndEvaluateTestButton).on("click", () => {
+                    //jirak - vyhodnoceni
+                    //alert('vyhodnoceni');
+                    confirmTestEvaluationModal.showModal();
+                });
+
+                // OVLÁDÁNÍ TLAČÍTKY
+                $(document).keydown((e) => {
+                    let selectedElement;
+                    switch (e.code) {
+                        case "ArrowRight":
+                            selectedElement = $(selectors.nextQuestionButton);
+                            questionPicker.scrollButtonClick({ target: null }, -1)
+                            break;
+                        case "ArrowLeft":
+                            selectedElement = $(selectors.previousQuestionButton);
+                            questionPicker.scrollButtonClick({ target: null }, 1)
+                            break;
+                        case "KeyU":
+                            selectedElement = $(selectors.finishAndEvaluateTestButton);
+                            break;
+                        case "KeyO":
+                            selectedElement = $(selectors.markQuestionCheckbox);
+                            break;
+                        default:
+                            return;
+                    }
+                    if (!$(selectedElement).hasClass('button-disabled')) {
+                        $(selectedElement).trigger("click");
+
+                    }
+                });
+
+                this.getQuestionPicker = () => questionPicker;
+            }
+
+            const init = () => {
+                sampleTest = sampleTestObj;
+                basketScopes = sampleTest.basketScopes;
+                confirmTestEvaluationModal = new ConfirmationModal(confirmTestEvaluationModalId, undefined, prepareFormAndSendToEvaluation, undefined);
+                testTimeExpiredModal = new ConfirmationModal(testTimeExpiredModalId, undefined, undefined, prepareFormAndSendToEvaluation);
+                timerCountDown = new TimerCountDown(sampleTest.testTime, testTimeExpiredModal.showModal);
+                questionPicker = new QuestionPicker(handleOnQuestionSelect);
+                answers = new Answers(false, handleOnAnswerClick);
+                helpModal = new HelpModal();
+
+                registerHandlers();
+            }
+
+            init();
+        }
+
+    </script>
+
+
+</head>
+<body>
+    
+
+    <div class="page-wrapper">
+        
+
+<div b-8eglzs88jw class="content-test">
+    
+
+
+
+<div b-od5pcmojb7 class="test-header">
+    <div b-od5pcmojb7 class="test-header-background"></div>
+
+    <h2 b-od5pcmojb7 class="test-header-title">Zkušební test</h2>
+
+    <div b-od5pcmojb7 id="countdown-wrappper">
+        <span b-od5pcmojb7 id="countdown-title">Zbývající čas:</span>
+        <span b-od5pcmojb7 data-minutes-for-test="30" id="countdown-text">0:00:00</span>
+        <span b-od5pcmojb7 id="countdown-progressbar"></span>
+    </div>
+
+    <span b-od5pcmojb7>
+        <span b-od5pcmojb7>Zodpovězeno</span>
+        <span b-od5pcmojb7 id="test-header-counter">
+            <span b-od5pcmojb7 id="answered-Questions-count">0</span>
+            <span b-od5pcmojb7>z</span>
+            <span b-od5pcmojb7 id="total-question-count">
+                25
+            </span>
+        </span>
+    </span>
+</div>
+
+
+<div b-od5pcmojb7 id="question-picker">
+
+        <input b-od5pcmojb7 class="button button-grey button-scroll" data-scroll-direction="1" disabled id="scroll-left-button" type="button" value="<">
+    <div b-od5pcmojb7 id="question-slider-view">
+        <div b-od5pcmojb7 id="question-slider-content">
+                                <div b-od5pcmojb7 class="question-slider-basketscope">
+                                                        <button b-od5pcmojb7 class="button button-question button-grey" data-basketscope-index="0" data-question-index="0">
+                                                            1
+                                                            <img b-od5pcmojb7 alt="question-mark" class="mark-icon" src="/img/Pages/Tests/SampleTest/QuestionMark.png" style="display: none" />
+                                                        </button>
+                                                        <button b-od5pcmojb7 class="button button-question button-grey" data-basketscope-index="0" data-question-index="1">
+                                                            2
+                                                            <img b-od5pcmojb7 alt="question-mark" class="mark-icon" src="/img/Pages/Tests/SampleTest/QuestionMark.png" style="display: none" />
+                                                        </button>
+                                                        <button b-od5pcmojb7 class="button button-question button-grey" data-basketscope-index="0" data-question-index="2">
+                                                            3
+                                                            <img b-od5pcmojb7 alt="question-mark" class="mark-icon" src="/img/Pages/Tests/SampleTest/QuestionMark.png" style="display: none" />
+                                                        </button>
+                                                        <button b-od5pcmojb7 class="button button-question button-grey" data-basketscope-index="0" data-question-index="3">
+                                                            4
+                                                            <img b-od5pcmojb7 alt="question-mark" class="mark-icon" src="/img/Pages/Tests/SampleTest/QuestionMark.png" style="display: none" />
+                                                        </button>
+                                                        <button b-od5pcmojb7 class="button button-question button-grey" data-basketscope-index="0" data-question-index="4">
+                                                            5
+                                                            <img b-od5pcmojb7 alt="question-mark" class="mark-icon" src="/img/Pages/Tests/SampleTest/QuestionMark.png" style="display: none" />
+                                                        </button>
+                                                        <button b-od5pcmojb7 class="button button-question button-grey" data-basketscope-index="0" data-question-index="5">
+                                                            6
+                                                            <img b-od5pcmojb7 alt="question-mark" class="mark-icon" src="/img/Pages/Tests/SampleTest/QuestionMark.png" style="display: none" />
+                                                        </button>
+                                                        <button b-od5pcmojb7 class="button button-question button-grey" data-basketscope-index="0" data-question-index="6">
+                                                            7
+                                                            <img b-od5pcmojb7 alt="question-mark" class="mark-icon" src="/img/Pages/Tests/SampleTest/QuestionMark.png" style="display: none" />
+                                                        </button>
+                                                        <button b-od5pcmojb7 class="button button-question button-grey" data-basketscope-index="0" data-question-index="7">
+                                                            8
+                                                            <img b-od5pcmojb7 alt="question-mark" class="mark-icon" src="/img/Pages/Tests/SampleTest/QuestionMark.png" style="display: none" />
+                                                        </button>
+                                                        <button b-od5pcmojb7 class="button button-question button-grey" data-basketscope-index="0" data-question-index="8">
+                                                            9
+                                                            <img b-od5pcmojb7 alt="question-mark" class="mark-icon" src="/img/Pages/Tests/SampleTest/QuestionMark.png" style="display: none" />
+                                                        </button>
+                                                        <button b-od5pcmojb7 class="button button-question button-grey" data-basketscope-index="0" data-question-index="9">
+                                                            10
+                                                            <img b-od5pcmojb7 alt="question-mark" class="mark-icon" src="/img/Pages/Tests/SampleTest/QuestionMark.png" style="display: none" />
+                                                        </button>
+                                </div>
+                                <div b-od5pcmojb7 class="question-slider-basketscope">
+                                                        <button b-od5pcmojb7 class="button button-question button-grey" data-basketscope-index="1" data-question-index="0">
+                                                            11
+                                                            <img b-od5pcmojb7 alt="question-mark" class="mark-icon" src="/img/Pages/Tests/SampleTest/QuestionMark.png" style="display: none" />
+                                                        </button>
+                                                        <button b-od5pcmojb7 class="button button-question button-grey" data-basketscope-index="1" data-question-index="1">
+                                                            12
+                                                            <img b-od5pcmojb7 alt="question-mark" class="mark-icon" src="/img/Pages/Tests/SampleTest/QuestionMark.png" style="display: none" />
+                                                        </button>
+                                                        <button b-od5pcmojb7 class="button button-question button-grey" data-basketscope-index="1" data-question-index="2">
+                                                            13
+                                                            <img b-od5pcmojb7 alt="question-mark" class="mark-icon" src="/img/Pages/Tests/SampleTest/QuestionMark.png" style="display: none" />
+                                                        </button>
+                                                        <button b-od5pcmojb7 class="button button-question button-grey" data-basketscope-index="1" data-question-index="3">
+                                                            14
+                                                            <img b-od5pcmojb7 alt="question-mark" class="mark-icon" src="/img/Pages/Tests/SampleTest/QuestionMark.png" style="display: none" />
+                                                        </button>
+                                </div>
+                                <div b-od5pcmojb7 class="question-slider-basketscope">
+                                                        <button b-od5pcmojb7 class="button button-question button-grey" data-basketscope-index="2" data-question-index="0">
+                                                            15
+                                                            <img b-od5pcmojb7 alt="question-mark" class="mark-icon" src="/img/Pages/Tests/SampleTest/QuestionMark.png" style="display: none" />
+                                                        </button>
+                                                        <button b-od5pcmojb7 class="button button-question button-grey" data-basketscope-index="2" data-question-index="1">
+                                                            16
+                                                            <img b-od5pcmojb7 alt="question-mark" class="mark-icon" src="/img/Pages/Tests/SampleTest/QuestionMark.png" style="display: none" />
+                                                        </button>
+                                                        <button b-od5pcmojb7 class="button button-question button-grey" data-basketscope-index="2" data-question-index="2">
+                                                            17
+                                                            <img b-od5pcmojb7 alt="question-mark" class="mark-icon" src="/img/Pages/Tests/SampleTest/QuestionMark.png" style="display: none" />
+                                                        </button>
+                                </div>
+                                <div b-od5pcmojb7 class="question-slider-basketscope">
+                                                        <button b-od5pcmojb7 class="button button-question button-grey" data-basketscope-index="3" data-question-index="0">
+                                                            18
+                                                            <img b-od5pcmojb7 alt="question-mark" class="mark-icon" src="/img/Pages/Tests/SampleTest/QuestionMark.png" style="display: none" />
+                                                        </button>
+                                                        <button b-od5pcmojb7 class="button button-question button-grey" data-basketscope-index="3" data-question-index="1">
+                                                            19
+                                                            <img b-od5pcmojb7 alt="question-mark" class="mark-icon" src="/img/Pages/Tests/SampleTest/QuestionMark.png" style="display: none" />
+                                                        </button>
+                                                        <button b-od5pcmojb7 class="button button-question button-grey" data-basketscope-index="3" data-question-index="2">
+                                                            20
+                                                            <img b-od5pcmojb7 alt="question-mark" class="mark-icon" src="/img/Pages/Tests/SampleTest/QuestionMark.png" style="display: none" />
+                                                        </button>
+                                </div>
+                                <div b-od5pcmojb7 class="question-slider-basketscope">
+                                                        <button b-od5pcmojb7 class="button button-question button-grey" data-basketscope-index="4" data-question-index="0">
+                                                            21
+                                                            <img b-od5pcmojb7 alt="question-mark" class="mark-icon" src="/img/Pages/Tests/SampleTest/QuestionMark.png" style="display: none" />
+                                                        </button>
+                                                        <button b-od5pcmojb7 class="button button-question button-grey" data-basketscope-index="4" data-question-index="1">
+                                                            22
+                                                            <img b-od5pcmojb7 alt="question-mark" class="mark-icon" src="/img/Pages/Tests/SampleTest/QuestionMark.png" style="display: none" />
+                                                        </button>
+                                </div>
+                                <div b-od5pcmojb7 class="question-slider-basketscope">
+                                                        <button b-od5pcmojb7 class="button button-question button-grey" data-basketscope-index="5" data-question-index="0">
+                                                            23
+                                                            <img b-od5pcmojb7 alt="question-mark" class="mark-icon" src="/img/Pages/Tests/SampleTest/QuestionMark.png" style="display: none" />
+                                                        </button>
+                                                        <button b-od5pcmojb7 class="button button-question button-grey" data-basketscope-index="5" data-question-index="1">
+                                                            24
+                                                            <img b-od5pcmojb7 alt="question-mark" class="mark-icon" src="/img/Pages/Tests/SampleTest/QuestionMark.png" style="display: none" />
+                                                        </button>
+                                </div>
+                                <div b-od5pcmojb7 class="question-slider-basketscope">
+                                                        <button b-od5pcmojb7 class="button button-question button-grey" data-basketscope-index="6" data-question-index="0">
+                                                            25
+                                                            <img b-od5pcmojb7 alt="question-mark" class="mark-icon" src="/img/Pages/Tests/SampleTest/QuestionMark.png" style="display: none" />
+                                                        </button>
+                                </div>
+        </div>
+    </div>
+
+
+        <input b-od5pcmojb7 class="button button-grey button-scroll" data-scroll-direction="-1" id="scroll-right-button" type="button" value=">">
+</div>
+
+
+<div b-od5pcmojb7 id="test-body">
+    <div b-od5pcmojb7 id="test-left-panel">
+        <div b-od5pcmojb7 id="actual-question-header">
+            <h2 b-od5pcmojb7>
+                Otázka č. <span b-od5pcmojb7 id="actual-question-number" />
+            </h2>
+            <span b-od5pcmojb7>(<span b-od5pcmojb7 id="question-points"></span> body)</span>
+        </div>        
+        <div b-od5pcmojb7 id="mark-question-container">
+            <label b-od5pcmojb7>Označit otázku</label>
+            <input b-od5pcmojb7 id="mark-question-checkbox" type="checkbox">
+        </div>
+
+        <h4 b-od5pcmojb7>Výběr oblasti otázek</h4>
+        <div b-od5pcmojb7 id="question-basketscope-container">
+                                <div b-od5pcmojb7 class="question-basketscope button-img" data-basketscope-index="0">
+                                    <span b-od5pcmojb7><img b-od5pcmojb7 alt="Bullet" src="/img/Pages/Tests/SampleTest/Bullet.png" /></span>
+                                    <span b-od5pcmojb7>Znalost pravidel provozu na pozemn&#xED;ch komunikac&#xED;ch (10)</span>
+                                </div>
+                                <div b-od5pcmojb7 class="question-basketscope button-img" data-basketscope-index="1">
+                                    <span b-od5pcmojb7><img b-od5pcmojb7 alt="Bullet" src="/img/Pages/Tests/SampleTest/Bullet.png" /></span>
+                                    <span b-od5pcmojb7>Znalost z&#xE1;sad bezpe&#x10D;n&#xE9; j&#xED;zdy a ovl&#xE1;d&#xE1;n&#xED; vozidla (4)</span>
+                                </div>
+                                <div b-od5pcmojb7 class="question-basketscope button-img" data-basketscope-index="2">
+                                    <span b-od5pcmojb7><img b-od5pcmojb7 alt="Bullet" src="/img/Pages/Tests/SampleTest/Bullet.png" /></span>
+                                    <span b-od5pcmojb7>Znalost dopravn&#xED;ch zna&#x10D;ek, sv&#x11B;teln&#xFD;ch a akustick&#xFD;ch sign&#xE1;l&#x16F; (3)</span>
+                                </div>
+                                <div b-od5pcmojb7 class="question-basketscope button-img" data-basketscope-index="3">
+                                    <span b-od5pcmojb7><img b-od5pcmojb7 alt="Bullet" src="/img/Pages/Tests/SampleTest/Bullet.png" /></span>
+                                    <span b-od5pcmojb7>Schopnost &#x159;e&#x161;en&#xED; dopravn&#xED;ch situac&#xED; (3)</span>
+                                </div>
+                                <div b-od5pcmojb7 class="question-basketscope button-img" data-basketscope-index="4">
+                                    <span b-od5pcmojb7><img b-od5pcmojb7 alt="Bullet" src="/img/Pages/Tests/SampleTest/Bullet.png" /></span>
+                                    <span b-od5pcmojb7>Znalost p&#x159;edpis&#x16F; o podm&#xED;nk&#xE1;ch provozu vozidel (2)</span>
+                                </div>
+                                <div b-od5pcmojb7 class="question-basketscope button-img" data-basketscope-index="5">
+                                    <span b-od5pcmojb7><img b-od5pcmojb7 alt="Bullet" src="/img/Pages/Tests/SampleTest/Bullet.png" /></span>
+                                    <span b-od5pcmojb7>Znalost p&#x159;edpis&#x16F; souvisej&#xED;c&#xED;ch s provozem (2)</span>
+                                </div>
+                                <div b-od5pcmojb7 class="question-basketscope button-img" data-basketscope-index="6">
+                                    <span b-od5pcmojb7><img b-od5pcmojb7 alt="Bullet" src="/img/Pages/Tests/SampleTest/Bullet.png" /></span>
+                                    <span b-od5pcmojb7>Znalost zdravotnick&#xE9; p&#x159;&#xED;pravy (1)</span>
+                                </div>
+        </div>
+    </div>
+    <div b-od5pcmojb7 id="test-right-panel">        
+        <div b-od5pcmojb7 id="question-answer-container">
+        </div>
+
+        <div b-od5pcmojb7 class="navigation-container">
+            <input b-od5pcmojb7 class="button button-grey button-navigation" id="previous-question-button" type="submit" value="Předchozí">
+            <input b-od5pcmojb7 class="button button-grey button-navigation" id="finish-and-evaluate-test-button" type="submit" value="Ukončit a vyhodnotit test">
+            <input b-od5pcmojb7 class="button button-navigation button-orange" id="next-question-button" type="submit" value="Další">
+        </div>
+    </div>
+</div>
+
+
+
+
+<div b-od5pcmojb7 id="help-modal" style="display:none">
+    <div b-od5pcmojb7 class="margin-auto flex-column">
+        <img b-od5pcmojb7 src="/img/Pages/Tests/SampleTest/ControlsHelp.png" alt="Help modal image" />
+        <button b-od5pcmojb7 id="close-button" class="button button-grey">Close</button>
+    </div>
+</div>
+
+<div b-od5pcmojb7 class="confirm-modal" id="confirm-modal-TestEvaluationModalId" style="display: none">
+    <div b-od5pcmojb7 class="margin-auto">
+        <div b-od5pcmojb7 class="confirm-modal-header">
+            <div b-od5pcmojb7 class="confirm-modal-question">Opravdu chcete vyhodnotit test?</div>
+            <img alt="Close Icon" class="confirm-modal-close-button button-img" id="confirm-modal-close-button-TestEvaluationModalId" src="/img/Pages/CloseCross.png">
+        </div>
+
+        <div b-od5pcmojb7 class="confirm-modal-content">
+            <input b-od5pcmojb7 class="button button-confirm-modal button-grey" id="button-cancel-TestEvaluationModalId" type="submit" value="Pokračovat v testu">
+            <input b-od5pcmojb7 class="button button-confirm-modal button-orange" id="button-ok-TestEvaluationModalId" 
+             type="submit" value="Vyhodnotit test">
+        </div>
+    </div>
+</div>
+
+
+<div b-od5pcmojb7 class="confirm-modal" id="confirm-modal-TestTimeExpiredModalId" style="display: none">
+    <div b-od5pcmojb7 class="margin-auto">
+        <div b-od5pcmojb7 class="confirm-modal-header">
+            <div b-od5pcmojb7 class="confirm-modal-question">Čas vypršel</div>
+            <img alt="Close Icon" class="confirm-modal-close-button button-img" id="confirm-modal-close-button-TestTimeExpiredModalId" src="/img/Pages/CloseCross.png">
+        </div>
+
+        <div b-od5pcmojb7 class="confirm-modal-content">
+            <input b-od5pcmojb7 class="button button-confirm-modal button-grey" id="button-cancel-TestTimeExpiredModalId" type="submit" value="Cancel">
+            <input b-od5pcmojb7 class="button button-confirm-modal button-orange" id="button-ok-TestTimeExpiredModalId" type="submit" value="OK">
+        </div>
+    </div>
+</div>
+
+
+
+
+</div>
+
+<div b-8eglzs88jw class="footer-background"></div>
+<footer b-8eglzs88jw class="footer test-footer">
+    <a b-8eglzs88jw class="test-footer-item" id="close-tab-button" href="//Home">Zpět na úvodní obrazovku</a>
+    <span b-8eglzs88jw class="footer-item-divider">|</span>
+    <a b-8eglzs88jw class="test-footer-item" id="help-modal-button" href="#">Nápověda</a>
+</footer>
+
+
+    </div>
+</body>
+</html>

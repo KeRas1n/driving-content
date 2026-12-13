@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/driving-content/schemas/manifest.schema.json",
+  "title": "Driving Content Manifest (Global or Country)",
+  "oneOf": [
+    { "$ref": "#/$defs/GlobalManifest" },
+    { "$ref": "#/$defs/CountryManifest" }
+  ],
+  "$defs": {
+    "FileChecksum": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": { "type": "string", "minLength": 1 },
+        "sha256": {
+          "type": ["string", "null"],
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "sizeBytes": {
+          "type": ["integer", "null"],
+          "minimum": 0
+        }
+      }
+    },
+    "CountryManifest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "country",
+        "language",
+        "contentVersion",
+        "sourceVersion",
+        "updatedAt",
+        "questionCount",
+        "files"
+      ],
+      "properties": {
+        "schemaVersion": { "type": "integer", "const": 1 },
+        "country": { "type": "string", "pattern": "^[A-Z]{2}$" },
+        "language": { "type": "string", "minLength": 2 },
+        "contentVersion": { "type": "integer", "minimum": 0 },
+        "sourceVersion": { "type": ["string", "null"] },
+        "sourceBulletinDate": { "type": ["string", "null"] },
+        "sourcePdfUrl": { "type": ["string", "null"] },
+        "updatedAt": { "type": ["string", "null"] },
+        "questionCount": { "type": "integer", "minimum": 0 },
+        "questionCountCategoryB": { "type": "integer", "minimum": 0 },
+        "usableQuestionCount": { "type": "integer", "minimum": 0 },
+        "categoryCount": { "type": "integer", "minimum": 0 },
+        "missingMediaCount": { "type": "integer", "minimum": 0 },
+        "remoteOnlyMediaCount": { "type": "integer", "minimum": 0 },
+        "redistributionConfirmed": { "type": "boolean" },
+        "rightsNotice": { "type": "string" },
+        "files": {
+          "type": "object",
+          "required": ["questions", "categories", "examConfig"],
+          "additionalProperties": { "$ref": "#/$defs/FileChecksum" }
+        }
+      }
+    },
+    "GlobalManifest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schemaVersion", "updatedAt", "countries"],
+      "properties": {
+        "schemaVersion": { "type": "integer", "const": 1 },
+        "updatedAt": { "type": ["string", "null"] },
+        "countries": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "country",
+              "name",
+              "language",
+              "manifestPath",
+              "contentVersion",
+              "questionCount",
+              "updatedAt"
+            ],
+            "properties": {
+              "country": { "type": "string", "pattern": "^[A-Z]{2}$" },
+              "name": { "type": "string", "minLength": 1 },
+              "language": { "type": "string", "minLength": 2 },
+              "manifestPath": { "type": "string", "minLength": 1 },
+              "contentVersion": { "type": "integer", "minimum": 0 },
+              "questionCount": { "type": "integer", "minimum": 0 },
+              "updatedAt": { "type": ["string", "null"] }
+            }
+          }
+        }
+      }
+    }
+  }
+}

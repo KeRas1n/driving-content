@@ -1,0 +1,64 @@
+name: Sync Driving Content
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Force full content re-verification even if Bulletin version is unchanged"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-content
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: python -m pip install -e ".[dev]"
+
+      - name: Synchronize Czech driving exam questions
+        env:
+          FORCE_SYNC: ${{ github.event.inputs.force == 'true' }}
+        run: |
+          ARGS="--summary-file $GITHUB_STEP_SUMMARY"
+          if [ "$FORCE_SYNC" = "true" ]; then
+            ARGS="$ARGS --force"
+          fi
+          python -m src.sync $ARGS
+
+      - name: Validate synchronized content
+        run: python -m src.sync --validate-only
+
+      - name: Run offline test suite
+        run: pytest
+
+      - name: Commit and push updated content
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add content/
+          if git diff --cached --quiet; then
+            echo "No content changes to commit."
+          else
+            git commit -m "chore(content): sync Czech driving exam questions"
+            git push
+          fi

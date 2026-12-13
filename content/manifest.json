@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-13T16:06:54Z",
+  "countries": [
+    {
+      "country": "CZ",
+      "name": "Czechia",
+      "language": "cs",
+      "manifestPath": "cz/manifest.json",
+      "contentVersion": 1,
+      "questionCount": 1124,
+      "updatedAt": "2026-12-13T16:06:54Z"
+    }
+  ]
+}

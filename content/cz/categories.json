@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "country": "CZ",
+  "language": "cs",
+  "categories": [
+    {
+      "id": "traffic_rules",
+      "officialId": "52",
+      "basketScopeId": 9,
+      "dlAreaIds": [
+        1
+      ],
+      "name": "Znalost pravidel provozu na pozemních komunikacích",
+      "shortName": "Zákon č. 361/2000Sb. (Pravidla provozu na pozemních komunikacích)",
+      "pointsPerQuestion": 2,
+      "examQuestionCountB": 10,
+      "questionCount": 441,
+      "questionCountB": 441
+    },
+    {
+      "id": "safe_driving",
+      "officialId": "53",
+      "basketScopeId": 10,
+      "dlAreaIds": [
+        2,
+        3,
+        4
+      ],
+      "name": "Znalost zásad bezpečné jízdy a ovládání vozidla",
+      "shortName": "Zásady bezpečné jízdy",
+      "pointsPerQuestion": 2,
+      "examQuestionCountB": 4,
+      "questionCount": 154,
+      "questionCountB": 101
+    },
+    {
+      "id": "traffic_signs",
+      "officialId": "54",
+      "basketScopeId": 11,
+      "dlAreaIds": [
+        5
+      ],
+      "name": "Znalost dopravních značek, světelných a akustických signálů, výstražných světel, speciálních označení vozidel a osob, dopravních zařízení a zařízení pro provozní informace včetně náležitého chování řidiče, jež odpovídá jejich významu",
+      "shortName": "Dopravní značky",
+      "pointsPerQuestion": 1,
+      "examQuestionCountB": 3,
+      "questionCount": 221,
+      "questionCountB": 221
+    },
+    {
+      "id": "traffic_situations",
+      "officialId": "55",
+      "basketScopeId": 12,
+      "dlAreaIds": [
+        6
+      ],
+      "name": "Schopnost řešení dopravních situací",
+      "shortName": "Řešení dopravních situací",
+      "pointsPerQuestion": 4,
+      "examQuestionCountB": 3,
+      "questionCount": 153,
+      "questionCountB": 153
+    },
+    {
+      "id": "vehicle_conditions",
+      "officialId": "56",
+      "basketScopeId": 13,
+      "dlAreaIds": [
+        7
+      ],
+      "name": "Znalost předpisů o podmínkách provozu vozidel na pozemních komunikacích",
+      "shortName": "Podmínky provozu vozidel",
+      "pointsPerQuestion": 1,
+      "examQuestionCountB": 2,
+      "questionCount": 45,
+      "questionCountB": 45
+    },
+    {
+      "id": "related_regulations",
+      "officialId": "57",
+      "basketScopeId": 14,
+      "dlAreaIds": [
+        8
+      ],
+      "name": "Znalost předpisů souvisejících s provozem na pozemních komunikacích",
+      "shortName": "Související předpisy",
+      "pointsPerQuestion": 2,
+      "examQuestionCountB": 2,
+      "questionCount": 75,
+      "questionCountB": 75
+    },
+    {
+      "id": "medical_aid",
+      "officialId": "58",
+      "basketScopeId": 15,
+      "dlAreaIds": [
+        9
+      ],
+      "name": "Znalost zdravotnické přípravy",
+      "shortName": "Zdravotnická příprava",
+      "pointsPerQuestion": 1,
+      "examQuestionCountB": 1,
+      "questionCount": 35,
+      "questionCountB": 35
+    }
+  ]
+}

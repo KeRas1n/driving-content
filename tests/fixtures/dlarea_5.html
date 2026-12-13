@@ -1,0 +1,348 @@
+
+
+
+<!DOCTYPE html>
+<html lang="cs" data-theme="light" data-base-app-url="/">
+<head>
+    <!-- 45 -->
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+
+    <link href="/_content/Cendis.eTesty.Common.Design.Custom/images/favicons/favicon-32.ico" rel="icon" type="image/x-icon">
+    <link href="/_content/Cendis.eTesty.Common.Design.Custom/images/favicons/apple-touch-icon-180.png" rel="apple-touch-icon" sizes="180x180">
+    <meta name="description" content="Cvi&#x10D;n&#xE9; testy a informace pro &#x17E;adatele o &#x159;idi&#x10D;sk&#xE9; opr&#xE1;vn&#x11B;n&#xED;, profesn&#xED; zp&#x16F;sobilost &#x159;idi&#x10D;e a odbornou zp&#x16F;sobilost dopravc&#x16F;." />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="cs_CZ" />
+    <meta property="og:site_name" content="eTesty – Ministerstvo dopravy" />
+    <meta property="og:url" content="https://etesty.md.gov.cz/ro/DLArea/Index" />
+    <meta property="og:title" content="P&#x159;&#xED;prava na zkou&#x161;ky &#x159;idi&#x10D;&#x16F; a dopravc&#x16F;" />
+    <meta property="og:description" content="Cvi&#x10D;n&#xE9; testy a informace pro &#x17E;adatele o &#x159;idi&#x10D;sk&#xE9; opr&#xE1;vn&#x11B;n&#xED;, profesn&#xED; zp&#x16F;sobilost &#x159;idi&#x10D;e a odbornou zp&#x16F;sobilost dopravc&#x16F;." />
+    <meta property="og:image" content="https://etesty.md.gov.cz/img/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="eTesty – Příprava na zkoušky řidičů a dopravců. Ministerstvo dopravy ČR." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="/_content/Cendis.eTesty.Common.Design.SystemGov/gov/styles/tokens.css" />
+    <title>eTesty</title>
+    <link rel="stylesheet" href="/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link href="/css/bundle.css?v=1xJN59W-1JXnoRWYgQHrW71Gq1EOZoaSWQnhq0VkRHM" rel="stylesheet" />
+    <link href="/lib/jquery-ui-custom/jquery-ui.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans" rel="stylesheet" type="text/css">
+    
+
+    <script src="/lib/jquery/dist/jquery.min.js"></script>
+    <script src="/lib/jquery-ui-custom/jquery-ui.min.js"></script>
+    <script src="/lib/jquery-ui-custom/datepicker-cs.js"></script>
+    <script src="/js/bundle.js?v=reMoyi4EcvvpfB6fwBMsJr9vHEh2nVU8fbNm9_Rpxpw"></script>
+    <script src="/js/infobar.js?v=27LxhJFEr2mZSO6KUsYpplev3gkw0kd7OSoNM-b3xB4"></script>
+
+    
+    
+    <script>
+        let currentQuestionIndex = 0;
+        let lastTableQuestion = 0;
+        let state="random";
+        let nextStep=0;
+        const questionList=[1921,2061,2084,5671,2322,2986,5548,1998,5425,5496,2199,5293,3032,2339,5433,5634,2190,3000,5376,2010,5413,1867,3206,2024,5462,5691,5453,1446,2179,2227,2989,2033,5390,2333,2488,5290,3095,2574,5396,5465,5516,2007,5422,5445,3209,4022,1915,3089,2021,5402,2013,2760,5416,3152,2088,5454,2328,2228,5546,1441,5377,5391,2048,1604,1942,3021,1996,2334,2042,2194,5468,1936,2102,4023,2002,2008,2079,3210,2022,2059,2998,1922,2039,3081,2108,5689,5451,5666,456,3267,3373,5637,2331,5434,2340,5388,1993,2091,5534,1933,2099,5371,2025,5400,2005,2566,2995,2019,1870,2040,3583,5406,5452,2034,3030,5389,2000,5638,5435,1957,2953,5372,2051,3096,5466,4021,5472,3208,1928,2057,5403,5415,2014,2020,5558,5432,2183,5618,2200,5426,1997,2083,1937,2037,2043,3022,3465,5635,1991,5632,5681,2031,2197,5469,1931,2054,1868,5449,2664,1925,2011,2023,2060,3634,2209,2999,1427,2017,1923,5527,526,5667,2988,5295,5381,5387,5636,2487,269,2098,1863,2049,2006,5401,2012,2945,2994,3151,1920,2018,1803,5384,5407,3154,2321,4511,5670,5693,2081,3114,5676,1408,2035,5530,1943,2052,5467,5633,2195,5375,1929,5424,5447,2058,5461,2009,2215,4130,1866,2015,5410];
+        const areaTitle = 'Dopravn&#xED; zna&#x10D;ky';
+        let iterList = shuffleIterList(questionList.map(i => i));        
+        const selectors = {
+            questionAnswerContainer: "#question-answer-container",
+            questionNumber:"#questionNumber",
+            navbarPlaceholder: "#navbar-placeholder",
+            navbarAreaTitle:"#navbar-area-placeholder",
+            navbarQuestionCounter: "#navbar-counter-placeholder",
+                answers: ".answer",
+                clickableAnswers: ".answer-clickable",
+                questionMarks: ".question-mark",
+                isCorrectData: "is-correct",
+                answerIdData: "answer-id",
+                optionData: "option-name",
+                nextQuestionButton: "#btnNext",
+        }
+           const getAnswerSelectorByOptionName = (optionName) => {
+                return `${selectors.answers}[data-${selectors.optionData}=${optionName}]`;
+            }
+              $(document).keydown((e) => {
+                    let selectedElement;
+                    switch (e.code) {
+                        case "ArrowRight":
+                            selectedElement = $(selectors.nextQuestionButton);
+                            break;
+                        case "KeyA":
+                            selectedElement = $(getAnswerSelectorByOptionName("A"));
+                            break;
+                        case "KeyB":
+                            selectedElement = $(getAnswerSelectorByOptionName("B"));
+                            break;
+                        case "KeyC":
+                            selectedElement = $(getAnswerSelectorByOptionName("C"));
+                            break;
+                        case "KeyD":
+                            selectedElement = $(getAnswerSelectorByOptionName("D"));
+                            break;
+                        default:
+                            return;
+                    }
+                    console.log(selectedElement)
+                    $(selectedElement).trigger("click");
+                });
+            
+        function setQuestionNumberTitle(n){
+            $(selectors.questionNumber).html("Otázka č. " + (n + 1));
+            $(selectors.navbarAreaTitle).html(areaTitle);
+            $(selectors.navbarQuestionCounter).html(`${currentQuestionIndex+1} z ${iterList.length}`);
+        }
+
+        function indexToId(i){
+            return iterList[i];
+        }
+
+        function shuffleIterList(array) {
+                for (let i = array.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [array[i], array[j]] = [array[j], array[i]];
+                }
+                return array;
+        }
+
+        function showAnswerColor(){
+            let existsChecked = [...document.querySelectorAll(".answer.answer-clickable img")].some(e => e.style.display != 'none');
+            console.log(existsChecked)
+            for(let a of  document.querySelectorAll(".answer.answer-clickable")){
+                if(a.dataset.isCorrect=='true'){
+                    a.style.backgroundColor="lightgreen";
+                    //if (!existsChecked)
+                       // a.querySelector("img").style.display = "block"
+                }
+                else{
+                    a.style.color="white";
+                    a.style.backgroundColor = "red";
+                }
+            }
+        }
+
+        function showOrangePipe(e) {
+            let imaz = e.target.querySelector("img") || e.target;
+            if (imaz && imaz.tagName=="IMG") {
+                $(imaz).toggle();
+            }
+        }
+       
+        var fromNavigation = 0;
+        function loadQuestionA(i) {
+            fromNavigation=1;
+            loadQuestion(i);
+        }
+        async function loadQuestion(i) {
+            setQuestionNumberTitle(i);
+            currentQuestionIndex = i;
+            nextStep = 0;
+
+
+            const uri = `/api/v1/PublicWeb/Question/${indexToId(i)}`;
+            const r = await fetch(uri); // tohle hodi chybu js, pokud otazka nexistuje
+            const myQuestion = await r.json();            
+            const btnNext = document.getElementById("btnNext");
+            const lastQuestionInfo = document.getElementById("lastQuestionInfo");
+            btnNext.disabled = false;
+            btnNext.style.display = "inline-block";
+            lastQuestionInfo.style.display = "none";
+
+            //if(!btnNext.disabled)
+            shared.renderQuestion($(selectors.questionAnswerContainer), myQuestion, () => { });
+            return !btnNext.disabled;
+        }
+
+        async function nextQuestion() {
+            if(nextStep==0) {
+                showAnswerColor();
+                nextStep=1;
+
+                if (currentQuestionIndex >= (iterList.length - 1)) {
+                    document.getElementById("btnNext").style.display = "none";
+                    document.getElementById("lastQuestionInfo").style.display = "inline";
+                }
+            } else{
+               const targetIndex = currentQuestionIndex + 1;
+               if (targetIndex >= iterList.length) {
+                   return;
+               }
+               await loadQuestion(targetIndex);
+                fromNavigation = 0;
+            }
+        }
+
+        function showNavbarInfo(){
+            
+            $(selectors.navbarPlaceholder).toggle();
+        }
+        $(document).ready(function () {
+            showNavbarInfo();
+            loadQuestion(0);
+            setQuestionNumberTitle(0);
+            
+
+
+            function createTable(qCount) {
+                var max = 50;
+                $("#numTablePlaceholder").empty();
+                var step = 0;
+                if (qCount > max)
+                    step = qCount / max;
+                else
+                    step = 1;
+
+                for (var q = 0; Math.round(q) < qCount; q += step) {
+                    var i = Math.floor(q);
+                    $("#numTablePlaceholder").append("<a onclick=\"loadQuestionA("+i+")\"data-questionindex='" + i + "'>" + (i + 1).toString() + " </a>");
+                    lastTableQuestion = i;
+                }
+            }
+            function toggleTable(){
+                state=state=="random"?"ordered":"random";
+                if (state == "random") iterList = shuffleIterList(questionList.map(i => i));
+                if (state == "ordered") iterList = questionList.map(i => i);
+                console.log("iterList: " + iterList.length);
+                createTable(221);
+                    $("#notOrderState").toggle();
+                    $("#orderedState").toggle();
+                currentQuestionIndex = 0;
+                loadQuestion(0);
+                setQuestionNumberTitle(0);
+            }
+            var tableVisible=false;
+            $("#btnOrder").on('click', toggleTable );
+            $("#btnRandom").on('click', toggleTable);
+            $("#btnNext").on('click', nextQuestion);
+
+        $(document).on("click", ".answer-text, .answer-text img", function (e) {
+            let parentAnswer = $(this).closest(".answer.answer-clickable");
+            if (parentAnswer.length) {
+                parentAnswer.trigger("click");
+            }
+        });
+
+        });
+    </script>
+    <style>
+        #numTablePlaceholder a:hover{
+            background-color:lightsteelblue;
+        }
+        #numTablePlaceholder{
+            cursor:pointer;
+            display:grid;
+            grid-template: repeat(10, 1fr) / repeat(5, 1fr);
+            margin:0px 0px 20px 5px;
+            text-align:center;
+            column-gap:10px;
+        }
+    </style>
+
+
+</head>
+<body>
+    
+
+    <div class="page-wrapper">
+        
+
+<header b-4kgolpigim>
+    <div b-4kgolpigim class="page-header flex">
+        <a b-4kgolpigim href=/>
+            <img b-4kgolpigim src="/_content/Cendis.eTesty.Common.Design.Custom/images/logos/logo_etesty_desktop.svg" alt="Logo eTesty" class="header-img">
+            <img b-4kgolpigim src="/_content/Cendis.eTesty.Common.Design.Custom/images/logos/logo_etesty_mobile.svg" alt="Logo eTesty mini" class="header-img-small">
+        </a>
+        <a b-4kgolpigim href="https://md.gov.cz/">
+            <img b-4kgolpigim src="/_content/Cendis.eTesty.Common.Design.Custom/images/logos/logo_ministry_of_transport_cz.svg"
+                 alt="Logo Ministerstvo dopravy"
+                 class="header-img-md"
+                 width="114"
+                 height="60">
+        </a>
+    </div>
+</header>
+<div class="navigationbar-wrapper">
+    <div class="navigationbar-background"></div>
+    <ul class="navigationbar">
+        <li class="navigationbar-item">
+            <a class="navigationbar-item-link" href=/ro/Home/>Úvod</a>
+        </li>
+        <li class="navigationbar-item">
+            <a class="navigationbar-item-link" href=/ro/Help/>Popis ovládání</a>
+        </li>
+        <li class="navigationbar-item">
+            <a class="navigationbar-item-link" href=/ro/Bulletin>Elektronický věstník</a>
+        </li>
+        <li class="navigationbar-item">
+            <a class="navigationbar-item-link" href=/ro/PrintPaperTests>Tisk papírových testů</a>
+        </li>
+        <li class="navigationbar-item">
+            <a class="navigationbar-item-link" href=/ro/News>Aktuality</a>
+        </li>
+        <li class="navigationbar-item">
+            <a class="navigationbar-item-link" href=/ro/Faq>Často kladené dotazy</a>
+        </li>
+        <li class="navigationbar-item">
+            <a class="navigationbar-item-link" href=/ro/EtResult>Výsledek el. testu</a>
+        </li>
+    </ul>
+</div>
+
+
+<div b-4kgolpigim class="content content-column">
+    
+
+<div class="container" >
+    <div class="row gx-5">
+        <div class="col-3" style="background-color:#ececec">
+            <h3 id="questionNumber"></h3>
+            <div id="notOrderState" style="display:block">
+                <strong>Otázky nejsou seřazeny</strong>
+                <p>
+                    Po spuštění lekce jsou otázky vybírány náhodně. Pokud budete chtít později pokračovat v lekci, seřaďte si otázky, příště se můžete vrátit zpět k otázce na konkrétní pozici v lekci.
+                </p>
+                <button type="button" id="btnOrder">Seřadit otázky podle kódu</button>
+            </div>
+            <div id="orderedState" style="display:none">
+                <strong>Otázky jsou seřazeny</strong>
+                <p>
+                    Pomocí odkazů zobrazených níže se můžete pohybovat v rámci lekce mezi otázkami na vybraných pozicích. K otázkám mimo zobrazené pořadí se dostanete postupným průchodem od otázky s nižším číslem.
+                </p>
+              
+                <div id="numTablePlaceholder">
+                </div>
+                <p>
+                    Pro lepší procvičení se mohou otázky zobrazovat v náhodném pořadí.
+                </p>
+                <button type="button" id="btnRandom">Náhodný výběr</button>
+            </div>
+        </div>
+        <div class="col-9">
+            <div id="question-answer-container"></div>
+            <button type="button" id="btnNext" >Další</button>
+            <span id="lastQuestionInfo" style="display:none">Toto je poslední otázka</span>
+        </div>
+    </div>
+</div>
+
+
+
+
+</div>
+
+<div b-4kgolpigim class="footer-background"></div>
+<footer b-4kgolpigim class="footer" style="display:flex">
+    <a b-4kgolpigim class="test-footer-item" id="close-tab-button" href="//Home">Zpět na úvodní obrazovku</a>
+    <div b-4kgolpigim class="footer-content-container">
+        &copy; 2026 Ministerstvo dopravy
+    </div>
+</footer>
+
+
+
+
+    </div>
+</body>
+</html>

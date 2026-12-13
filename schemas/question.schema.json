@@ -1,0 +1,145 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/driving-content/schemas/question.schema.json",
+  "title": "Driving Exam Questions Array",
+  "type": "array",
+  "minItems": 1,
+  "items": {
+    "$ref": "#/$defs/Question"
+  },
+  "$defs": {
+    "MediaItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "sourceUrl",
+        "availability",
+        "redistributionConfirmed"
+      ],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": ["image", "video"]
+        },
+        "sourceUrl": {
+          "type": "string",
+          "format": "uri"
+        },
+        "sourceHash": {
+          "type": ["string", "null"]
+        },
+        "mimeType": {
+          "type": ["string", "null"]
+        },
+        "sizeBytes": {
+          "type": ["integer", "null"],
+          "minimum": 0
+        },
+        "localPath": {
+          "type": ["string", "null"]
+        },
+        "sha256": {
+          "type": ["string", "null"],
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "r2Key": {
+          "type": ["string", "null"]
+        },
+        "isFullScreen": {
+          "type": "boolean"
+        },
+        "availability": {
+          "type": "string",
+          "enum": ["local", "remote_only", "missing"]
+        },
+        "redistributionConfirmed": {
+          "type": "boolean"
+        }
+      }
+    },
+    "AnswerOption": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "sourceAnswerId", "text"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Z]$"
+        },
+        "sourceAnswerId": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "text": {
+          "type": "string"
+        },
+        "media": {
+          "oneOf": [
+            { "$ref": "#/$defs/MediaItem" },
+            { "type": "null" }
+          ]
+        }
+      }
+    },
+    "Question": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "sourceId",
+        "sourceNumericId",
+        "country",
+        "language",
+        "licenseCategories",
+        "categoryId",
+        "officialCategoryId",
+        "basketScopeId",
+        "text",
+        "answers",
+        "correctAnswerId",
+        "correctSourceAnswerId",
+        "points",
+        "media",
+        "isUsableForTesting",
+        "sourceUrl",
+        "contentHash"
+      ],
+      "properties": {
+        "id": { "type": "string", "minLength": 3 },
+        "sourceId": { "type": "string", "minLength": 1 },
+        "sourceNumericId": { "type": "integer", "minimum": 1 },
+        "country": { "type": "string", "pattern": "^[A-Z]{2}$" },
+        "language": { "type": "string", "minLength": 2, "maxLength": 5 },
+        "licenseCategories": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "categoryId": { "type": "string", "minLength": 1 },
+        "officialCategoryId": { "type": "string", "minLength": 1 },
+        "basketScopeId": { "type": "integer", "minimum": 1 },
+        "text": { "type": "string", "minLength": 1 },
+        "explanationNote": { "type": ["string", "null"] },
+        "answers": {
+          "type": "array",
+          "minItems": 2,
+          "items": { "$ref": "#/$defs/AnswerOption" }
+        },
+        "correctAnswerId": { "type": "string", "pattern": "^[A-Z]$" },
+        "correctSourceAnswerId": { "type": "integer", "minimum": 1 },
+        "points": { "type": "integer", "enum": [1, 2, 4] },
+        "media": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/MediaItem" }
+        },
+        "isUsableForTesting": { "type": "boolean" },
+        "unusableReason": { "type": ["string", "null"] },
+        "sourceUpdatedAt": { "type": ["string", "null"] },
+        "validFrom": { "type": ["string", "null"] },
+        "validTo": { "type": ["string", "null"] },
+        "sourceUrl": { "type": "string", "format": "uri" },
+        "contentHash": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+      }
+    }
+  }
+}

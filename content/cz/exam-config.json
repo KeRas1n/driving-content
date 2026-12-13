@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "country": "CZ",
+  "licenseCategory": "B",
+  "questionCount": 25,
+  "maxPoints": 50,
+  "passingPoints": 43,
+  "durationMinutes": 30,
+  "scoringRules": {
+    "traffic_rules": 2,
+    "safe_driving": 2,
+    "traffic_signs": 1,
+    "traffic_situations": 4,
+    "vehicle_conditions": 1,
+    "related_regulations": 2,
+    "medical_aid": 1,
+    "incorrectAnswerPoints": 0,
+    "unansweredPoints": 0
+  },
+  "categoryDistribution": [
+    {
+      "categoryId": "traffic_rules",
+      "officialCategoryId": "52",
+      "basketScopeId": 9,
+      "name": "Znalost pravidel provozu na pozemních komunikacích",
+      "questionCount": 10,
+      "pointsPerQuestion": 2,
+      "maxPoints": 20
+    },
+    {
+      "categoryId": "safe_driving",
+      "officialCategoryId": "53",
+      "basketScopeId": 10,
+      "name": "Znalost zásad bezpečné jízdy a ovládání vozidla",
+      "questionCount": 4,
+      "pointsPerQuestion": 2,
+      "maxPoints": 8
+    },
+    {
+      "categoryId": "traffic_signs",
+      "officialCategoryId": "54",
+      "basketScopeId": 11,
+      "name": "Znalost dopravních značek, světelných a akustických signálů, výstražných světel, speciálních označení vozidel a osob, dopravních zařízení a zařízení pro provozní informace včetně náležitého chování řidiče, jež odpovídá jejich významu",
+      "questionCount": 3,
+      "pointsPerQuestion": 1,
+      "maxPoints": 3
+    },
+    {
+      "categoryId": "traffic_situations",
+      "officialCategoryId": "55",
+      "basketScopeId": 12,
+      "name": "Schopnost řešení dopravních situací",
+      "questionCount": 3,
+      "pointsPerQuestion": 4,
+      "maxPoints": 12
+    },
+    {
+      "categoryId": "vehicle_conditions",
+      "officialCategoryId": "56",
+      "basketScopeId": 13,
+      "name": "Znalost předpisů o podmínkách provozu vozidel na pozemních komunikacích",
+      "questionCount": 2,
+      "pointsPerQuestion": 1,
+      "maxPoints": 2
+    },
+    {
+      "categoryId": "related_regulations",
+      "officialCategoryId": "57",
+      "basketScopeId": 14,
+      "name": "Znalost předpisů souvisejících s provozem na pozemních komunikacích",
+      "questionCount": 2,
+      "pointsPerQuestion": 2,
+      "maxPoints": 4
+    },
+    {
+      "categoryId": "medical_aid",
+      "officialCategoryId": "58",
+      "basketScopeId": 15,
+      "name": "Znalost zdravotnické přípravy",
+      "questionCount": 1,
+      "pointsPerQuestion": 1,
+      "maxPoints": 1
+    }
+  ],
+  "sourceUrl": "https://etesty.md.gov.cz/co/DLTest/SampleTest/B",
+  "verifiedAt": "2026-12-13T16:06:54Z"
+}

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "country": "CZ",
+  "language": "cs",
+  "contentVersion": 1,
+  "sourceVersion": "20261008_195641",
+  "sourceBulletinDate": "2026-10-08",
+  "sourcePdfUrl": "https://etesty.md.gov.cz/binary_content_storage/Vestnik/etesty_za_20261008_195641.pdf",
+  "updatedAt": "2026-12-13T16:06:54Z",
+  "questionCount": 1124,
+  "questionCountCategoryB": 1071,
+  "usableQuestionCount": 924,
+  "categoryCount": 7,
+  "missingMediaCount": 0,
+  "remoteOnlyMediaCount": 200,
+  "redistributionConfirmed": false,
+  "rightsNotice": "Official questions published by the Ministry of Transport of the Czech Republic (etesty.md.gov.cz) under Act No. 247/2000 Coll. Third-party rights (e.g. Asociace autoškol ČR) may apply to newer questions and multimedia; public redistribution requires separate licensing confirmation.",
+  "files": {
+    "questions": {
+      "path": "questions.json",
+      "sha256": "39a861b9d2b7c3a298dafb5d73a3a1041d43ad9246b3071e8be880ddf94a201d",
+      "sizeBytes": 2065684
+    },
+    "categories": {
+      "path": "categories.json",
+      "sha256": "fb6b8588bd5ebda3779f1fffeb1cfca5b783436e2563e4577fe64c91ff00b706",
+      "sizeBytes": 2976
+    },
+    "examConfig": {
+      "path": "exam-config.json",
+      "sha256": "ff5456498d114956e3bdebc86c9d190e2abd8c52b2c8aef4d6007ac1338fffa2",
+      "sizeBytes": 2616
+    }
+  }
+}
